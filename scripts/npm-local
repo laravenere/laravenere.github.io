@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+project_dir=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+tools_dir="$project_dir/.portfolio-tools"
+node_bin="$tools_dir/node/bin"
+
+if [ ! -x "$node_bin/node" ] || [ ! -x "$node_bin/npm" ]; then
+  printf '%s\n' 'Local Node.js and npm are missing. See Local development in README.md.' >&2
+  exit 1
+fi
+
+mkdir -p "$tools_dir/tmp"
+cd "$project_dir"
+PATH="$node_bin:$PATH" \
+TMPDIR="$tools_dir/tmp" \
+npm_config_cache="$tools_dir/npm-cache" \
+npm_config_userconfig="$tools_dir/npmrc" \
+npm_config_globalconfig="$tools_dir/npmrc-global" \
+npm_config_update_notifier=false \
+exec "$node_bin/npm" "$@"

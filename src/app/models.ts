@@ -1,0 +1,77 @@
+export type Language = 'en' | 'es';
+export type Localized = Readonly<Record<Language, string>>;
+
+export const localize = (en: string, es: string): Localized => ({ en, es });
+
+export interface Resource {
+  label: Localized;
+  href: string;
+  download?: boolean;
+}
+
+export interface PortfolioImage {
+  src: string;
+  alt: Localized;
+  caption?: Localized;
+  width: number;
+  height: number;
+}
+
+export interface Profile {
+  email?: string;
+  cv?: Resource;
+  portrait?: PortfolioImage;
+  github: string;
+  linkedin: string;
+}
+
+export interface Initiative extends Omit<Project, 'category' | 'summary'> {
+  description: Localized;
+}
+
+export interface Experience {
+  company: string;
+  domain: Localized;
+  role: Localized;
+  dates: Localized;
+  summary: Localized;
+  contributions: readonly Localized[];
+  technologies: readonly (string | Localized)[];
+  initiatives?: readonly Initiative[];
+}
+
+export interface Project {
+  id: string;
+  title: Localized;
+  shortTitle?: Localized;
+  category: Localized;
+  summary: Localized;
+  problem?: Localized;
+  approach?: Localized;
+  originalTitle?: string;
+  topics?: readonly (Localized | string)[];
+  status?: Localized;
+  image?: PortfolioImage;
+  capabilities?: readonly Localized[];
+  screenshots?: readonly PortfolioImage[];
+  resources?: readonly Resource[];
+}
+
+export interface Credential {
+  title: Localized;
+  detail: Localized;
+  originalTitle?: string;
+  resources?: readonly Resource[];
+}
+
+export interface Skill {
+  name: Localized | string;
+  months: number;
+  atLeast?: boolean;
+}
+
+export interface SkillGroup {
+  title: Localized;
+  academic?: readonly Localized[];
+  items: readonly Skill[];
+}

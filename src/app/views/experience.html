@@ -1,0 +1,39 @@
+@let locale = lang();
+<section class="shell section" id="experience" aria-labelledby="experience-title">
+  <div class="section-heading">
+    <h1 id="experience-title">{{ copy.experience[locale] }}</h1>
+    <p>{{ copy.experienceIntro[locale] }}</p>
+  </div>
+  @for (role of experience; track role.company) {
+    <article class="role">
+      <div>
+        <p class="eyebrow">{{ role.dates[locale] }}</p>
+        <h2>{{ role.company }}</h2>
+        <p class="role-domain">{{ role.domain[locale] }}</p>
+      </div>
+      <div>
+        <h3>{{ role.role[locale] }}</h3>
+        <p>{{ role.summary[locale] }}</p>
+        <details>
+          <summary>{{ copy.contributions[locale] }}</summary>
+          <ul class="bullets">
+            @for (contribution of role.contributions; track $index) {
+              <li>{{ contribution[locale] }}</li>
+            }
+          </ul>
+        </details>
+        <ul class="topics" role="list">
+          @for (technology of role.technologies; track technology) { <li>{{ typeof technology === 'string' ? technology : technology[locale] }}</li> }
+        </ul>
+        @if (role.initiatives; as initiatives) {
+          <ul class="role-projects" role="list">
+            @for (initiative of initiatives; track initiative.id) {
+              <li><a class="text-link" [routerLink]="['/projects', initiative.id]"
+                [queryParams]="{ category: 'professional' }">{{ initiative.title[locale] }} <span aria-hidden="true">↗</span></a></li>
+            }
+          </ul>
+        }
+      </div>
+    </article>
+  }
+</section>

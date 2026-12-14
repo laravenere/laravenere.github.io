@@ -1,0 +1,29 @@
+@let locale = lang();
+<section class="shell hero" aria-labelledby="hero-title">
+  <div class="hero-layout">
+    <div>
+      <p class="hero-role">
+        <span>{{ copy.shortRole[locale] }}</span>
+        <span>{{ copy.backendRole[locale] }}</span>
+      </p>
+      <h1 id="hero-title">Lara Venere</h1>
+      <p class="hero-intro">{{ copy.intro[locale] }}</p>
+      <p class="hero-meta">{{ copy.years[locale] }} <span aria-hidden="true">·</span> Argentina</p>
+      <p class="remote-availability">{{ copy.remoteAvailability[locale] }}</p>
+      <div class="hero-actions">
+        <a class="action-link primary" routerLink="/projects">{{ copy.viewProjects[locale] }}</a>
+        <a class="action-link" routerLink="/experience">{{ copy.experienceLink[locale] }}</a>
+        @if (profile.cv; as cv) {
+          <a class="action-link" [href]="cv.href" download>{{ copy.download[locale] }}</a>
+        }
+      </div>
+      <div class="social-links">
+        <a [href]="profile.github">GitHub <span aria-hidden="true">↗</span></a>
+        <a [href]="profile.linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+        @if (profile.email; as email) {
+          <a [href]="'mailto:' + email">{{ email }} <span aria-hidden="true">↗</span></a>
+        }
+      </div>
+    </div>
+  </div>
+</section>
