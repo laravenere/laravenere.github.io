@@ -1,0 +1,43 @@
+@let locale = lang();
+<section class="shell section" id="education" aria-labelledby="education-title">
+  <div class="section-heading"><h1 id="education-title">{{ copy.education[locale] }}</h1></div>
+  <div class="split university">
+    <div>
+      <h2 lang="es">Universidad Nacional del Centro de la Provincia de Buenos Aires (UNICEN)</h2>
+      <p>{{ copy.faculty[locale] }}</p>
+    </div>
+    <div>
+      <dl class="credentials">
+        @for (degree of degrees; track degree.title.en) {
+          <div>
+            <dt>{{ degree.title[locale] }}</dt>
+            <dd>
+              @if (locale === 'en') { <span lang="es">{{ degree.originalTitle }}</span> · }
+              {{ degree.detail[locale] }}
+              <portfolio-resources [resources]="degree.resources ?? []" [language]="locale" />
+            </dd>
+          </div>
+        }
+      </dl>
+      <p>{{ copy.foundations[locale] }}</p>
+    </div>
+  </div>
+  <div class="split training">
+    @for (group of educationGroups; track group.title.en) {
+      <div>
+        <h2>{{ group.title[locale] }}</h2>
+        <dl class="credentials">
+          @for (item of group.items; track item.title.en) {
+            <div>
+              <dt>{{ item.title[locale] }}</dt>
+              <dd>
+                {{ item.detail[locale] }}
+                <portfolio-resources [resources]="item.resources ?? []" [language]="locale" />
+              </dd>
+            </div>
+          }
+        </dl>
+      </div>
+    }
+  </div>
+</section>

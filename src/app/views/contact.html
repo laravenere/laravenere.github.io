@@ -1,0 +1,32 @@
+@let locale = lang();
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="shell section split">
+    <div>
+      <h1 id="contact-title">{{ copy.contact[locale] }}</h1>
+      <p>{{ copy.contactIntro[locale] }}</p>
+      <p class="remote-availability">{{ copy.remoteAvailability[locale] }}</p>
+    </div>
+    <div class="contact-links">
+      @if (profile.email; as email) {
+        <a [href]="'mailto:' + email">{{ email }} <span aria-hidden="true">↗</span></a>
+        <button type="button" (click)="copyEmail(email)">{{ copy.copyEmail[locale] }}</button>
+        <div role="status">@if (emailStatus(); as status) { {{ copy[status][locale] }} }</div>
+      }
+      <a [href]="profile.linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a [href]="profile.github">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+@if (profile.cv; as cv) {
+  <section class="shell section resume-section" aria-labelledby="resume-title">
+    <h2 id="resume-title">{{ copy.resume[locale] }}</h2>
+    <div class="resume-actions">
+      <a class="action-link primary" [href]="cv.href" download>{{ copy.download[locale] }}</a>
+      <a class="action-link" [href]="cv.href" target="_blank" rel="noopener">{{ copy.openPdf[locale] }}</a>
+    </div>
+    @if (cvPreview; as preview) {
+      <iframe class="resume-preview" [src]="preview" [title]="copy.resumePreview[locale]" loading="lazy"></iframe>
+    }
+  </section>
+}

@@ -1,0 +1,39 @@
+@let locale = lang();
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="shell section about-layout">
+    <div class="about-copy">
+      <h1 id="about-title">{{ copy.about[locale] }}</h1>
+      @for (paragraph of about; track $index) { <p>{{ paragraph[locale] }}</p> }
+    </div>
+    @if (portrait; as image) {
+      <img class="about-portrait" [src]="image.src" [alt]="image.alt[locale]"
+        [width]="image.width" [height]="image.height" decoding="async">
+    }
+  </div>
+</section>
+<section class="shell section skills-section" aria-labelledby="skills-title">
+  <div class="section-heading">
+    <h2 id="skills-title">{{ copy.skills[locale] }}</h2>
+  </div>
+  <div class="skills-grid">
+    @for (group of skills; track group.title.en) {
+      <div [class.core-skills]="$first">
+        <h3>{{ group.title[locale] }}</h3>
+        <dl class="skill-list">
+          @for (item of group.items; track item.name) {
+            <div>
+              <dt>{{ typeof item.name === 'string' ? item.name : item.name[locale] }}</dt>
+              <dd>{{ skillDuration(item, locale) }}</dd>
+            </div>
+          }
+        </dl>
+        @if (group.academic; as academic) {
+          <h4 class="academic-skills-title">{{ copy.academicSkills[locale] }}</h4>
+          <ul class="topics" role="list">
+            @for (topic of academic; track topic.en) { <li>{{ topic[locale] }}</li> }
+          </ul>
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,46 @@
+@let locale = lang();
+<a class="skip" href="#main" (click)="skipToMain($event, main)">{{ copy.skip[locale] }}</a>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" routerLink="/">
+      <span class="brand-monogram" aria-hidden="true">LV</span>
+      <span class="brand-identity">
+        <span class="brand-name">Lara Venere</span>
+        <span class="brand-role">{{ copy.shortRole[locale] }}</span>
+      </span>
+    </a>
+    <nav [attr.aria-label]="copy.navigation[locale]">
+      @for (item of navigation; track item.id) {
+        <a [routerLink]="item.id === 'home' ? '/' : '/' + item.id"
+          routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.id === 'home' }" ariaCurrentWhenActive="page">{{ item.label[locale] }}</a>
+      }
+    </nav>
+    <div class="header-actions">
+      <div class="language" role="group" [attr.aria-label]="copy.language[locale]">
+        <button type="button" lang="en" [attr.aria-pressed]="locale === 'en'" (click)="setLanguage('en')">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="es" [attr.aria-pressed]="locale === 'es'" (click)="setLanguage('es')">ES</button>
+      </div>
+      @if (profile.cv; as cv) {
+        <a class="header-cv" [href]="cv.href" download>{{ copy.download[locale] }} <span aria-hidden="true">↓</span></a>
+      }
+    </div>
+  </div>
+</header>
+
+<main #main id="main" tabindex="-1">
+  @if (!onHome()) {
+    <div class="shell page-return">
+      <a class="back-link" routerLink="/"><span aria-hidden="true">←</span> {{ copy.backHome[locale] }}</a>
+    </div>
+  }
+  <router-outlet (activate)="main.focus({ preventScroll: true })" />
+</main>
+
+<footer>
+  <div class="shell footer-inner">
+    <a routerLink="/">Lara Venere</a>
+    <a routerLink="/contact">{{ copy.contact[locale] }}</a>
+  </div>
+</footer>

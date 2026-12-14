@@ -1,0 +1,77 @@
+import { Component, input } from '@angular/core';
+import { Language, localize as l, Project } from './models';
+import { copy } from './profile';
+import { ResourceLinksComponent } from './resource-links.component';
+
+@Component({
+  selector: 'portfolio-project',
+  imports: [ResourceLinksComponent],
+  template: `
+    @let item = project();
+    @let lang = language();
+    <article aria-labelledby="project-title">
+      <header class="project-heading">
+        <p class="eyebrow">{{ item.category[lang] }} @if (item.status) { · {{ item.status[lang] }} }</p>
+        <h1 id="project-title">{{ item.title[lang] }}</h1>
+        @if (item.originalTitle && item.originalTitle !== item.title[lang]) {
+          <p lang="es" class="original-title">{{ item.originalTitle }}</p>
+        }
+        <p class="project-summary">{{ item.summary[lang] }}</p>
+        @if (item.topics; as topics) {
+          <ul class="topics" role="list">
+            @for (topic of topics; track $index) {
+              <li>{{ typeof topic === 'string' ? topic : topic[lang] }}</li>
+            }
+          </ul>
+        }
+      </header>
+
+      @if (item.image; as image) {
+        <img class="project-cover" [src]="image.src" [alt]="image.alt[lang]" [width]="image.width" [height]="image.height">
+      }
+
+      @if (item.problem || item.approach) {
+        <dl class="project-details">
+          @if (item.problem) { <dt>{{ copy.problem[lang] }}</dt><dd>{{ item.problem[lang] }}</dd> }
+          @if (item.approach) { <dt>{{ copy.approach[lang] }}</dt><dd>{{ item.approach[lang] }}</dd> }
+        </dl>
+      }
+      @if (item.capabilities?.length) {
+        <section class="detail-section" aria-labelledby="capabilities-title">
+          <h2 id="capabilities-title">{{ capabilities[lang] }}</h2>
+          <ul class="bullets">
+            @for (capability of item.capabilities; track $index) { <li>{{ capability[lang] }}</li> }
+          </ul>
+        </section>
+      }
+      @if (item.screenshots?.length) {
+        <section class="detail-section" aria-labelledby="gallery-title">
+          <h2 id="gallery-title">{{ gallery[lang] }}</h2>
+          <div class="gallery">
+            @for (screenshot of item.screenshots; track screenshot.src) {
+              <figure>
+                <img [src]="screenshot.src" [alt]="screenshot.alt[lang]"
+                  [width]="screenshot.width" [height]="screenshot.height" loading="lazy">
+                @if (screenshot.caption) { <figcaption>{{ screenshot.caption[lang] }}</figcaption> }
+              </figure>
+            }
+          </div>
+        </section>
+      }
+      @if (item.resources?.length) {
+        <section class="detail-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">{{ resources[lang] }}</h2>
+          <portfolio-resources [resources]="item.resources" [language]="lang" />
+        </section>
+      }
+    </article>
+  `,
+})
+export class ProjectComponent {
+  readonly project = input.required<Project>();
+  readonly language = input.required<Language>();
+  protected readonly copy = copy;
+  protected readonly capabilities = l('Capabilities', 'Funcionalidades');
+  protected readonly gallery = l('Screenshots', 'Capturas');
+  protected readonly resources = l('Project resources', 'Recursos del proyecto');
+}

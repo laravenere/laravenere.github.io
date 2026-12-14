@@ -1,0 +1,61 @@
+@let locale = lang();
+<section class="shell section" aria-labelledby="projects-title">
+  <div class="project-index-heading">
+    <h1 id="projects-title">{{ copy.projects[locale] }}</h1>
+    <nav class="project-filters" [attr.aria-label]="filterLabel[locale]">
+      @for (option of filters; track option.id) {
+        <a routerLink="/projects" scroll="manual"
+          [queryParams]="option.id === 'all' ? {} : { category: option.id }"
+          [attr.aria-current]="filter() === option.id ? 'true' : null">
+          {{ option.label[locale] }}
+        </a>
+      }
+    </nav>
+  </div>
+
+  @if (featured(); as project) {
+    <article class="featured-project">
+      <div class="featured-project-body">
+        <p class="eyebrow">{{ project.category[locale] }}</p>
+        <h2><a class="project-title-link" [routerLink]="['/projects', project.id]" queryParamsHandling="preserve">{{ (project.shortTitle ?? project.title)[locale] }}</a></h2>
+        <p>{{ project.summary[locale] }}</p>
+      </div>
+      @if (project.image; as image) {
+        <img [src]="image.src" [alt]="image.alt[locale]" [width]="image.width" [height]="image.height">
+      }
+    </article>
+  }
+
+  <div class="project-index">
+    @for (entry of projects(); track entry.project.id) {
+      @let project = entry.project;
+      <article class="project-index-entry">
+        <div class="project-category">
+          <p>{{ project.category[locale] }}</p>
+          @if (project.status) { <p class="project-status">{{ project.status[locale] }}</p> }
+        </div>
+        <h2><a class="project-title-link" [routerLink]="['/projects', project.id]" queryParamsHandling="preserve">{{ project.title[locale] }}</a></h2>
+        <div class="project-index-summary">
+          <p>{{ project.summary[locale] }}</p>
+          @if (project.image; as image) {
+            <img [src]="image.src" [alt]="image.alt[locale]" [width]="image.width" [height]="image.height" loading="lazy">
+          }
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (selectedWork().length) {
+    <section class="selected-work" aria-labelledby="selected-work-title">
+      <h2 id="selected-work-title">{{ copy.selected[locale] }}</h2>
+      <ul class="compact-grid" role="list">
+        @for (entry of selectedWork(); track entry.project.id) {
+          <li>
+            <a class="project-title-link" [routerLink]="['/projects', entry.project.id]" queryParamsHandling="preserve">{{ entry.project.title[locale] }}</a>
+            <p>{{ entry.project.summary[locale] }}</p>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</section>
