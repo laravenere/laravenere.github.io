@@ -1,0 +1,49 @@
+@let lang = language();
+@let details = overview();
+
+<section class="detail-section" aria-labelledby="engineering-approach">
+  <h2 id="engineering-approach">{{ approach[lang] }}</h2>
+  <ol class="steps" role="list">
+    @for (step of details.steps; track step.label.en) {
+      <li class="step">
+        <span class="step-number">{{ $index + 1 }}</span>
+        <div>
+          <h3>{{ step.label[lang] }}</h3>
+          <p>{{ step.description[lang] }}</p>
+        </div>
+        @if (!$last) {
+          <span class="arrow" aria-hidden="true">→</span>
+        }
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="detail-section" aria-labelledby="engineering-contributions">
+  <h2 id="engineering-contributions">{{ contributions[lang] }}</h2>
+  <ul class="contributions" role="list">
+    @for (contribution of details.contributions; track contribution.label.en) {
+      <li><span aria-hidden="true">{{ contribution.icon }}</span>{{ contribution.label[lang] }}</li>
+    }
+  </ul>
+</section>
+
+@if (details.functionalAreas; as areas) {
+  <section class="detail-section" aria-labelledby="engineering-areas">
+    <h2 id="engineering-areas">{{ functionalAreas[lang] }}</h2>
+    <ul class="topics" role="list">
+      @for (area of areas; track area.en) {
+        <li>{{ area[lang] }}</li>
+      }
+    </ul>
+  </section>
+}
+
+<section class="detail-section" aria-labelledby="engineering-stack">
+  <h2 id="engineering-stack">{{ stack[lang] }}</h2>
+  <ul class="topics" role="list">
+    @for (technology of details.stack; track technology) {
+      <li>{{ typeof technology === 'string' ? technology : technology[lang] }}</li>
+    }
+  </ul>
+</section>
