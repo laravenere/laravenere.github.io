@@ -3,13 +3,62 @@ import { Project, localize as l } from './models';
 export const thesis: Project = {
   id: 'hospital-workflow-optimization',
   shortTitle: l('Hospital Workflow Optimization', 'Optimización de flujos de trabajo hospitalarios'),
-  title: l('Hospital Workflow Optimization: Laboratory Test Request Management', 'Optimización de Flujos de Trabajo en Hospitales: Gestión de Solicitudes de Estudios de Laboratorio'),
+  title: l('Hospital Workflow Optimization: Laboratory Test Request Management', 'Optimización del flujo hospitalario: solicitudes de laboratorio'),
   originalTitle: 'Optimización de Flujos de Trabajo en Hospitales: Gestión de Solicitudes de Estudios de Laboratorio',
   category: l('Systems Engineering thesis', 'Trabajo final de Ingeniería en Sistemas'),
-  summary: l('My final engineering thesis examines how the management of laboratory test requests can improve hospital workflows. It connects my academic training with my experience in healthcare software.', 'Mi trabajo final de ingeniería estudia cómo la gestión de solicitudes de estudios de laboratorio puede mejorar los procesos hospitalarios. Vincula mi formación académica con mi experiencia en software de salud.'),
-  problem: l('How to improve hospital workflows around laboratory test requests.', 'Cómo mejorar los procesos hospitalarios vinculados con las solicitudes de estudios de laboratorio.'),
-  approach: l('Applied workflow analysis and software engineering principles to the management of laboratory requests.', 'Apliqué principios de análisis de flujos de trabajo e ingeniería de software a la gestión de solicitudes de laboratorio.'),
-  topics: [l('Healthcare information systems', 'Sistemas de información sanitaria'), l('Workflow analysis', 'Análisis de procesos'), l('Software engineering', 'Ingeniería de software')],
+  summary: l(
+    'Design and implementation of backend functionalities for a dedicated laboratory worklist within HSI, a large-scale healthcare information system. The project focused on optimizing the management of laboratory test requests, improving hospital workflows and addressing the operational needs of laboratory technicians.',
+    'Diseño e implementación de funcionalidades backend para una lista de trabajo de laboratorio en HSI, un sistema de información sanitaria a gran escala. El proyecto se centró en optimizar la gestión de solicitudes de estudios de laboratorio, mejorar los flujos hospitalarios y responder a las necesidades operativas del personal técnico de laboratorio.',
+  ),
+  problem: l(
+    'Laboratory technicians lacked a centralized workspace to efficiently visualize, prioritize, filter and manage laboratory test requests originating from emergency and inpatient care.',
+    'El personal técnico de laboratorio necesitaba un espacio centralizado para visualizar, priorizar, filtrar y gestionar las solicitudes de estudios provenientes de guardia e internación.',
+  ),
+  thesisDetail: {
+    institution: 'UNICEN · 2026',
+    solution: l(
+      'Development of a dedicated laboratory worklist integrated into the existing healthcare platform, enabling efficient order management, patient location tracking, dynamic filtering, status management and role-based operations.',
+      'Desarrollo de una lista de trabajo de laboratorio integrada en la plataforma de salud existente, con gestión de solicitudes, seguimiento de la ubicación de pacientes, filtros dinámicos, gestión de estados y operaciones según el rol.',
+    ),
+    results: l(
+      'The implementation introduced a dedicated workspace for laboratory technicians, improving the organization, accessibility and management of laboratory test requests within the existing hospital information system.',
+      'La implementación incorporó un espacio de trabajo para el personal técnico de laboratorio y mejoró la organización, el acceso y la gestión de las solicitudes de estudios dentro del sistema de información hospitalaria existente.',
+    ),
+    workflow: {
+      sources: [l('Emergency Care', 'Guardia'), l('Inpatient Care', 'Internación')],
+      requests: l('Laboratory Test Requests', 'Solicitudes de estudios de laboratorio'),
+      worklist: l('Laboratory Worklist', 'Lista de trabajo de laboratorio'),
+      capabilities: [
+        l('Dynamic filtering and sorting', 'Filtrado y ordenamiento dinámicos'),
+        l('Patient location tracking', 'Seguimiento de la ubicación de pacientes'),
+        l('Laboratory test grouping', 'Agrupación de estudios de laboratorio'),
+        l('Order status management', 'Gestión de estados de solicitudes'),
+        l('Role-based operations', 'Operaciones según el rol'),
+      ],
+    },
+    engineering: {
+      contributionsTitle: l('Technical Contributions', 'Contribuciones técnicas'),
+      contributions: [
+        { label: l('REST API development', 'Desarrollo de APIs REST'), icon: '‹›' },
+        { label: l('SQL query optimization', 'Optimización de consultas SQL'), icon: '▤' },
+        { label: l('Dynamic filtering & pagination', 'Filtrado dinámico y paginación'), icon: '≡' },
+        { label: l('Order grouping & sorting', 'Agrupación y ordenamiento de solicitudes'), icon: '↕' },
+        { label: l('Clinical state management', 'Gestión de estados clínicos'), icon: '↻' },
+        { label: l('Role-based access control', 'Control de acceso por roles'), icon: '◇' },
+        { label: l('Hexagonal architecture integration', 'Integración con arquitectura hexagonal'), icon: '⬡' },
+        { label: l('Feature flags', 'Activación selectiva de funcionalidades'), icon: '⚑' },
+        { label: l('Cross-module integration', 'Integración entre módulos'), icon: '⇄' },
+      ],
+      stack: ['Java', 'Spring Boot', 'PostgreSQL', 'SQL', 'REST APIs', 'JPA', 'Git', 'GitLab', 'Postman', 'Docker', 'Liquibase'],
+    },
+    presentation: {
+      title: l('Engineering Thesis Defense', 'Defensa del trabajo final de Ingeniería en Sistemas'),
+      files: {
+        en: { pdf: 'assets/thesis/Thesis_Lara_Venere.pdf', cover: 'assets/thesis/Thesis_Lara_Venere.jpg' },
+        es: { pdf: 'assets/thesis/Tesis_Lara_Venere.pdf', cover: 'assets/thesis/Tesis_Lara_Venere.jpg' },
+      },
+    },
+  },
 };
 
 export const personalProjects: readonly Project[] = [
