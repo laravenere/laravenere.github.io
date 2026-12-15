@@ -1,11 +1,12 @@
 import { Component, input } from '@angular/core';
 import { Language, localize as l, Project } from './models';
 import { copy } from './profile';
+import { ProjectEngineeringComponent } from './project-engineering.component';
 import { ResourceLinksComponent } from './resource-links.component';
 
 @Component({
   selector: 'portfolio-project',
-  imports: [ResourceLinksComponent],
+  imports: [ResourceLinksComponent, ProjectEngineeringComponent],
   template: `
     @let item = project();
     @let lang = language();
@@ -25,6 +26,10 @@ import { ResourceLinksComponent } from './resource-links.component';
           </ul>
         }
       </header>
+
+      @if (item.engineering; as engineering) {
+        <portfolio-project-engineering [overview]="engineering" [language]="lang" />
+      }
 
       @if (item.image; as image) {
         <img class="project-cover" [src]="image.src" [alt]="image.alt[lang]" [width]="image.width" [height]="image.height">

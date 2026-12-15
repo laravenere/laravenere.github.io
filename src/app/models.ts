@@ -40,6 +40,13 @@ export interface Experience {
   initiatives?: readonly Initiative[];
 }
 
+export interface EngineeringOverview {
+  steps: readonly { label: Localized; description: Localized }[];
+  contributions: readonly { label: Localized; icon: string }[];
+  functionalAreas?: readonly Localized[];
+  stack: readonly (string | Localized)[];
+}
+
 export interface Project {
   id: string;
   title: Localized;
@@ -48,6 +55,7 @@ export interface Project {
   summary: Localized;
   problem?: Localized;
   approach?: Localized;
+  engineering?: EngineeringOverview;
   originalTitle?: string;
   topics?: readonly (Localized | string)[];
   status?: Localized;
