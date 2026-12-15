@@ -1,0 +1,87 @@
+@let lang = language();
+@let item = project();
+@let thesis = details();
+
+<section class="detail-section" aria-labelledby="thesis-overview">
+  <h2 id="thesis-overview">{{ copy.overview[lang] }}</h2>
+  <p>{{ item.summary[lang] }}</p>
+  <dl class="thesis-context">
+    @if (item.problem; as problem) {
+      <dt>{{ copy.problem[lang] }}</dt>
+      <dd>{{ problem[lang] }}</dd>
+    }
+    <dt>{{ copy.solution[lang] }}</dt>
+    <dd>{{ thesis.solution[lang] }}</dd>
+  </dl>
+</section>
+
+<section class="detail-section" aria-labelledby="thesis-workflow">
+  <h2 id="thesis-workflow">{{ copy.workflow[lang] }}</h2>
+  <ol class="workflow" role="list">
+    <li>
+      <ul class="sources" role="list">
+        @for (source of thesis.workflow.sources; track source.en) {
+          <li class="workflow-box">{{ source[lang] }}</li>
+        }
+      </ul>
+    </li>
+    <li class="workflow-box requests">{{ thesis.workflow.requests[lang] }}</li>
+    <li class="workflow-box worklist">
+      <h3>{{ thesis.workflow.worklist[lang] }}</h3>
+      <ul>
+        @for (capability of thesis.workflow.capabilities; track capability.en) {
+          <li>{{ capability[lang] }}</li>
+        }
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<portfolio-project-engineering [overview]="thesis.engineering" [language]="lang">
+  <section class="detail-section" aria-labelledby="thesis-results">
+    <h2 id="thesis-results">{{ copy.results[lang] }}</h2>
+    <p>{{ thesis.results[lang] }}</p>
+  </section>
+</portfolio-project-engineering>
+
+@if (item.screenshots?.length) {
+  <section class="detail-section" aria-labelledby="thesis-gallery">
+    <h2 id="thesis-gallery">{{ copy.gallery[lang] }}</h2>
+    <div class="gallery">
+      @for (screenshot of item.screenshots; track screenshot.src) {
+        <figure>
+          <a [href]="screenshot.src" target="_blank" rel="noopener">
+            <img [src]="screenshot.src" [alt]="screenshot.alt[lang]" [width]="screenshot.width"
+              [height]="screenshot.height" loading="lazy">
+          </a>
+          @if (screenshot.caption; as caption) { <figcaption>{{ caption[lang] }}</figcaption> }
+        </figure>
+      }
+    </div>
+  </section>
+}
+
+@if (item.resources?.length || thesis.presentation) {
+  <section class="detail-section" aria-labelledby="thesis-documentation">
+    <h2 id="thesis-documentation">{{ copy.documentation[lang] }}</h2>
+    @if (item.resources?.length) {
+      <portfolio-resources [resources]="item.resources" [language]="lang" />
+    }
+    @if (thesis.presentation; as presentation) {
+      @let file = presentation.files[lang];
+      <section class="presentation" aria-labelledby="thesis-presentation">
+        <img [src]="file.cover" [alt]="copy.cover[lang]" width="960" height="539" loading="lazy">
+        <div>
+          <h3 id="thesis-presentation">{{ copy.presentation[lang] }}</h3>
+          <p class="presentation-title">{{ presentation.title[lang] }}</p>
+          <p>{{ thesis.institution }}</p>
+          <p>{{ copy.presentationFormat[lang] }}</p>
+          <div class="presentation-actions">
+            <a class="action-link primary" [href]="file.pdf" target="_blank" rel="noopener">{{ copy.view[lang] }}</a>
+            <a class="action-link" [href]="file.pdf" download>{{ copy.download[lang] }}</a>
+          </div>
+        </div>
+      </section>
+    }
+  </section>
+}

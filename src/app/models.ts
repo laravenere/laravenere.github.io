@@ -41,10 +41,28 @@ export interface Experience {
 }
 
 export interface EngineeringOverview {
-  steps: readonly { label: Localized; description: Localized }[];
+  steps?: readonly { label: Localized; description: Localized }[];
+  contributionsTitle?: Localized;
   contributions: readonly { label: Localized; icon: string }[];
   functionalAreas?: readonly Localized[];
   stack: readonly (string | Localized)[];
+}
+
+export interface ThesisDetail {
+  institution: string;
+  solution: Localized;
+  results: Localized;
+  workflow: {
+    sources: readonly Localized[];
+    requests: Localized;
+    worklist: Localized;
+    capabilities: readonly Localized[];
+  };
+  engineering: EngineeringOverview;
+  presentation?: {
+    title: Localized;
+    files: Readonly<Record<Language, { pdf: string; cover: string }>>;
+  };
 }
 
 export interface Project {
@@ -56,6 +74,7 @@ export interface Project {
   problem?: Localized;
   approach?: Localized;
   engineering?: EngineeringOverview;
+  thesisDetail?: ThesisDetail;
   originalTitle?: string;
   topics?: readonly (Localized | string)[];
   status?: Localized;
