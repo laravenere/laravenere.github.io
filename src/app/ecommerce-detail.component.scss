@@ -1,0 +1,40 @@
+:host { display: block; }
+.detail-section > p { margin-top: .45rem; max-width: 70ch; color: var(--muted); }
+.architecture-group { max-width: 45rem; margin-top: .9rem; }
+.architecture-group h3 { font-size: .96rem; }
+.layers, .environments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: .45rem;
+  padding: 0;
+  list-style: none;
+}
+.layers { gap: 1.5rem; }
+.environments { gap: .55rem; }
+.architecture-box {
+  position: relative;
+  padding: .65rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--surface);
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.architecture-box .eyebrow { margin-bottom: .2rem; font-size: .68rem; }
+.environments .architecture-box { background: var(--tint); }
+.connector { position: absolute; top: 50%; left: calc(100% + .75rem); transform: translate(-50%, -50%); color: var(--accent); }
+.demo-card { min-width: 0; padding: .65rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--surface); }
+.demo-card a { display: grid; gap: .6rem; color: var(--accent); font-size: .92rem; font-weight: 650; }
+.demo-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.demo-card figcaption { margin-top: .35rem; }
+.resource-format { display: block; color: var(--muted); font-size: .82rem; }
+.demo-card .resource-format { margin-bottom: .2rem; }
+.report-title { margin-top: .7rem; }
+.report-title + .resource-format { margin-top: .2rem; }
+.documentation-actions { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .35rem; }
+
+@media (max-width: 35rem) {
+  .layers { grid-template-columns: 1fr; }
+  .connector { top: calc(100% + .75rem); left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
+}

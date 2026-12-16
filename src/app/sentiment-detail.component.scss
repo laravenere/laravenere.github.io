@@ -1,0 +1,47 @@
+:host { display: block; }
+.detail-section > p { margin-top: .45rem; max-width: 70ch; color: var(--muted); }
+
+.method { display: grid; gap: 1.7rem; max-width: 45rem; margin: .9rem auto 0; }
+.method-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.method-node { position: relative; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--surface); }
+.endpoint { text-align: center; font-size: .94rem; font-weight: 620; background: var(--tint); }
+.method-branches h3 { margin-top: .2rem; font-size: .96rem; }
+.method-branches p:not(.eyebrow) { margin-top: .25rem; color: var(--muted); font-size: .84rem; }
+.method-branches .eyebrow { font-size: .68rem; }
+
+.method-branches .method-node::before, .method-branches .method-node::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: .48rem;
+  height: .48rem;
+  border: solid var(--accent);
+  border-width: 0 1px 1px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+.method-branches .method-node::before { bottom: calc(100% + .6rem); }
+.method-branches .method-node::after { top: calc(100% + .55rem); }
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: .9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pipeline li { text-align: center; overflow-wrap: anywhere; }
+.pipeline h3 { font-size: .9rem; }
+.pipeline p { margin-top: .3rem; color: var(--muted); font-size: .82rem; }
+.pipeline-arrow { position: absolute; top: 50%; left: calc(100% + .75rem); transform: translate(-50%, -50%); color: var(--accent); }
+.learnings { display: grid; gap: .4rem; max-width: 70ch; margin: .65rem 0 0; padding-inline-start: 1.1rem; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 48rem) {
+  .pipeline { grid-template-columns: 1fr; max-width: 26rem; }
+  .pipeline-arrow { top: calc(100% + .75rem); left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
+}
+
+@media (max-width: 25rem) {
+  .method-node { padding-inline: .55rem; overflow-wrap: anywhere; }
+  .method-branches { gap: .45rem; }
+}

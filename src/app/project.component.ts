@@ -2,12 +2,14 @@ import { Component, input } from '@angular/core';
 import { Language, localize as l, Project } from './models';
 import { copy } from './profile';
 import { ProjectEngineeringComponent } from './project-engineering.component';
+import { EcommerceDetailComponent } from './ecommerce-detail.component';
+import { SentimentDetailComponent } from './sentiment-detail.component';
 import { ThesisDetailComponent } from './thesis-detail.component';
 import { ResourceLinksComponent } from './resource-links.component';
 
 @Component({
   selector: 'portfolio-project',
-  imports: [ResourceLinksComponent, ProjectEngineeringComponent, ThesisDetailComponent],
+  imports: [ResourceLinksComponent, ProjectEngineeringComponent, ThesisDetailComponent, SentimentDetailComponent, EcommerceDetailComponent],
   styles: `
     .thesis-heading h1 { font-size: clamp(1.65rem, 4vw, 2.6rem); }
     .thesis-institution { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
@@ -24,7 +26,7 @@ import { ResourceLinksComponent } from './resource-links.component';
         }
         @if (item.thesisDetail; as thesis) {
           <p class="thesis-institution">{{ thesis.institution }}</p>
-        } @else {
+        } @else if (!item.sentimentStudy && !item.ecommerceDetail) {
           <p class="project-summary">{{ item.summary[lang] }}</p>
         }
         @if (item.topics; as topics) {
@@ -38,6 +40,10 @@ import { ResourceLinksComponent } from './resource-links.component';
 
       @if (item.thesisDetail; as thesis) {
         <portfolio-thesis-detail [project]="item" [details]="thesis" [language]="lang" />
+      } @else if (item.sentimentStudy; as study) {
+        <portfolio-sentiment-detail [study]="study" [summary]="item.summary" [language]="lang" />
+      } @else if (item.ecommerceDetail; as ecommerce) {
+        <portfolio-ecommerce-detail [details]="ecommerce" [summary]="item.summary" [language]="lang" />
       } @else {
         @if (item.engineering; as engineering) {
           <portfolio-project-engineering [overview]="engineering" [language]="lang" />

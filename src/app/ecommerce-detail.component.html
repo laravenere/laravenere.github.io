@@ -1,0 +1,71 @@
+@let lang = language();
+@let item = details();
+
+<section class="detail-section" aria-labelledby="ecommerce-context">
+  <h2 id="ecommerce-context">{{ copy.context[lang] }}</h2>
+  <p>UNICEN · {{ copy.course[lang] }} · 2024</p>
+</section>
+
+<section class="detail-section" aria-labelledby="ecommerce-overview">
+  <h2 id="ecommerce-overview">{{ copy.overview[lang] }}</h2>
+  <p>{{ summary()[lang] }}</p>
+</section>
+
+<section class="detail-section" aria-labelledby="ecommerce-architecture">
+  <h2 id="ecommerce-architecture">{{ copy.architecture[lang] }}</h2>
+  <div class="architecture-group">
+    <h3>{{ copy.logical[lang] }}</h3>
+    <ol class="layers" role="list">
+      @for (layer of layers; track layer.technology) {
+        <li class="architecture-box">
+          <p class="eyebrow">{{ layer.label[lang] }}</p>
+          <p>{{ layer.technology }}</p>
+          @if (!$last) { <span class="connector" aria-hidden="true">↔</span> }
+        </li>
+      }
+    </ol>
+  </div>
+
+  <div class="architecture-group">
+    <h3>{{ copy.runtime[lang] }}</h3>
+    <ul class="environments" role="list">
+      @for (environment of environments; track environment) {
+        <li class="architecture-box">{{ environment }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<portfolio-project-engineering [overview]="item.engineering" [language]="lang" />
+
+<section class="detail-section" aria-labelledby="ecommerce-demonstrations">
+  <h2 id="ecommerce-demonstrations">{{ copy.demonstrations[lang] }}</h2>
+  <div class="gallery">
+    @for (demo of item.demonstrations; track demo.url) {
+      <figure class="demo-card">
+        <a [href]="demo.url" target="_blank" rel="noopener">
+          <img [src]="demo.thumbnail.src" [alt]="demo.thumbnail.alt[lang]"
+            [width]="demo.thumbnail.width" [height]="demo.thumbnail.height" loading="lazy">
+          <span>{{ demo.title[lang] }} <span aria-hidden="true">↗</span></span>
+        </a>
+        <figcaption>
+          <span class="resource-format">{{ copy.videoFormat[lang] }}</span>
+          <span>{{ demo.description[lang] }}</span>
+        </figcaption>
+      </figure>
+    }
+  </div>
+</section>
+
+<section class="detail-section" aria-labelledby="ecommerce-documentation">
+  <h2 id="ecommerce-documentation">{{ copy.documentation[lang] }}</h2>
+  <h3 class="report-title">{{ copy.reportTitle[lang] }}</h3>
+  <p class="resource-format">{{ copy.reportFormat[lang] }}</p>
+  <div class="documentation-actions">
+    <a class="action-link primary" [href]="item.report.view" target="_blank" rel="noopener">{{ copy.viewReport[lang] }}</a>
+    <a class="action-link" [href]="item.report.download">{{ copy.downloadReport[lang] }}</a>
+    @if (item.sourceCode; as source) {
+      <a class="action-link" [href]="source" target="_blank" rel="noopener">{{ copy.source[lang] }}</a>
+    }
+  </div>
+</section>

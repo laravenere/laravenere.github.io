@@ -65,6 +65,22 @@ export interface ThesisDetail {
   };
 }
 
+export interface SentimentStudy {
+  engineering: EngineeringOverview;
+}
+
+export interface EcommerceDetail {
+  engineering: EngineeringOverview;
+  demonstrations: readonly {
+    title: Localized;
+    description: Localized;
+    url: string;
+    thumbnail: PortfolioImage;
+  }[];
+  report: { view: string; download: string };
+  sourceCode?: string;
+}
+
 export interface Project {
   id: string;
   title: Localized;
@@ -75,6 +91,8 @@ export interface Project {
   approach?: Localized;
   engineering?: EngineeringOverview;
   thesisDetail?: ThesisDetail;
+  sentimentStudy?: SentimentStudy;
+  ecommerceDetail?: EcommerceDetail;
   originalTitle?: string;
   topics?: readonly (Localized | string)[];
   status?: Localized;

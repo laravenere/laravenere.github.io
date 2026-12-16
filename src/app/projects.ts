@@ -84,28 +84,77 @@ export const personalProjects: readonly Project[] = [
 export const academicProjects: readonly Project[] = [
   {
     id: 'amazon-review-sentiment-analysis',
-    title: l('Amazon Product Review Sentiment Analysis: Traditional Models vs. Advanced Transformers', 'Análisis de Sentimientos en Reseñas de Productos de Amazon: Comparación de Modelos Convencionales y Transformers Avanzados'),
-    originalTitle: 'Análisis de Sentimientos en Reseñas de Productos de Amazon: Comparación de Modelos Convencionales y Transformers Avanzados',
-    category: l('Artificial intelligence · Machine learning', 'Inteligencia artificial · Aprendizaje automático'),
-    summary: l('An academic study comparing traditional machine learning and transformer-based approaches to sentiment classification in Amazon product reviews.', 'Estudio académico que compara enfoques convencionales de aprendizaje automático y enfoques basados en transformers para clasificar el sentimiento en reseñas de Amazon.'),
-    approach: l('Compared approaches through experiments in Python notebooks.', 'Comparé enfoques mediante experimentos en cuadernos de Python.'),
-    topics: ['Python', 'Jupyter', l('Natural language processing', 'Procesamiento del lenguaje natural'), 'Transformers'],
+    title: l('Amazon Review Sentiment Analysis: Neural Networks vs. DistilBERT', 'Análisis de sentimientos en reseñas de Amazon: redes neuronales frente a DistilBERT'),
+    category: l('Academic project · Natural language processing', 'Proyecto académico · Procesamiento del lenguaje natural'),
+    summary: l(
+      'A comparative NLP study exploring neural networks implemented with TensorFlow/Keras and a pretrained DistilBERT reference model for binary sentiment classification of Amazon product reviews.',
+      'Estudio comparativo de procesamiento del lenguaje natural que explora una red neuronal implementada con TensorFlow/Keras y un modelo DistilBERT preentrenado de referencia para clasificar reseñas de productos de Amazon en dos categorías de sentimiento.',
+    ),
+    sentimentStudy: {
+      engineering: {
+        contributionsTitle: l('Key Technical Contributions', 'Contribuciones técnicas principales'),
+        contributions: [
+          { label: l('Text preprocessing and tokenization', 'Preprocesamiento y tokenización de texto'), icon: '≡' },
+          { label: l('Binary sentiment classification', 'Clasificación binaria de sentimientos'), icon: '⇄' },
+          { label: l('Neural network implementation', 'Implementación de una red neuronal'), icon: '‹›' },
+          { label: l('Model training and evaluation', 'Entrenamiento y evaluación del modelo'), icon: '↻' },
+          { label: l('Performance analysis', 'Análisis de rendimiento'), icon: '↗' },
+          { label: l('Transformer-based approach analysis', 'Análisis del enfoque basado en transformers'), icon: '◇' },
+        ],
+        stack: ['Python', 'TensorFlow', 'Keras', 'Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'Seaborn', 'Google Colab', l('NLP', 'PLN')],
+      },
+    },
   },
   {
     id: 'ecommerce-management-system',
-    title: l('E-commerce Management System: Web and Operating Systems Integration', 'Sistema de gestión de compras online: integración web y de sistemas operativos'),
+    title: l('Full-Stack E-commerce System & Containerization', 'Sistema full stack de comercio electrónico y contenerización'),
     originalTitle: 'Desarrollo y Análisis de un Sistema de Gestión de Compras Online: Una Integración de Web y Sistemas Operativos',
     category: l('Full-stack development · Academic project', 'Desarrollo full stack · Proyecto académico'),
-    summary: l('Development and analysis of an online shopping management system that brings together web development and operating systems concepts.', 'Desarrollo y análisis de un sistema de gestión de compras en línea que combina conceptos de desarrollo web y sistemas operativos.'),
-    approach: l('Explored online shopping workflows and how the application components work together.', 'Exploré los flujos de compra y la interacción entre los componentes de la aplicación.'),
-    topics: [l('Web development', 'Desarrollo web'), l('System integration', 'Integración de sistemas')],
-  },
-  {
-    id: 'shopping-cart-backend',
-    title: l('Shopping Cart Backend', 'Backend de carrito de compras'),
-    category: l('Backend development · Bootcamp project', 'Desarrollo backend · Proyecto de bootcamp'),
-    summary: l('My programming bootcamp final project focused on the business logic and backend structure of an e-commerce shopping cart.', 'Mi proyecto final del bootcamp de programación se centró en la lógica de negocio y la estructura backend de un carrito de comercio electrónico.'),
-    topics: ['Java', 'Spring Boot'],
+    summary: l(
+      'Design and development of a full-stack e-commerce application using Java, Spring Boot and Angular, integrating REST APIs, database persistence, concurrent processing, authentication and containerized deployment across Docker, Podman and LXC.',
+      'Diseño y desarrollo de una aplicación full stack de comercio electrónico con Java, Spring Boot y Angular. El proyecto integró APIs REST, persistencia de datos, procesamiento concurrente, autenticación y despliegues en contenedores con Docker, Podman y LXC.',
+    ),
+    ecommerceDetail: {
+      engineering: {
+        contributions: [
+          { label: l('Shopping cart & purchase management', 'Gestión de carritos y compras'), icon: '▤' },
+          { label: l('Product & stock management', 'Gestión de productos y stock'), icon: '▦' },
+          { label: l('REST API development', 'Desarrollo de APIs REST'), icon: '‹›' },
+          { label: l('Authentication & security', 'Autenticación y seguridad'), icon: '◇' },
+          { label: l('Hexagonal architecture', 'Arquitectura hexagonal'), icon: '⬡' },
+          { label: l('Concurrent processing', 'Procesamiento concurrente'), icon: '⇄' },
+          { label: l('Containerized deployment', 'Despliegue en contenedores'), icon: '▣' },
+          { label: l('Resource usage & performance analysis', 'Análisis de uso de recursos y rendimiento'), icon: '↗' },
+        ],
+        stack: ['Java', 'Spring Boot', 'Spring Security', 'Angular', 'TypeScript', 'PostgreSQL', 'JPA', 'REST APIs', 'Docker', 'Podman', 'LXC', l('Java Concurrency', 'Concurrencia en Java')],
+      },
+      demonstrations: [
+        {
+          title: l('Full-Stack Application Demo', 'Demostración de la aplicación full stack'),
+          description: l('A walkthrough of the Angular frontend, Spring Boot backend and web application.', 'Recorrido por el frontend en Angular, el backend en Spring Boot y el funcionamiento de la aplicación web.'),
+          url: 'https://drive.google.com/file/d/1HfZ3ahaM6NDPyXu0tpxnz2naUy0u5ZLS/view',
+          thumbnail: {
+            src: 'assets/projects/ecommerce-management-system/full-stack-demo.jpg',
+            alt: l('Frame from the full-stack application demonstration', 'Fotograma de la demostración de la aplicación full stack'),
+            width: 960, height: 540,
+          },
+        },
+        {
+          title: l('LXC Deployment Demo', 'Demostración del despliegue con LXC'),
+          description: l('A walkthrough of starting and running the application in an LXC container environment.', 'Recorrido por el arranque y la ejecución de la aplicación en un entorno de contenedores LXC.'),
+          url: 'https://drive.google.com/file/d/1neqk4YjjrCrkNaYvwDgYyCL9vOijFEq7/view',
+          thumbnail: {
+            src: 'assets/projects/ecommerce-management-system/lxc-deployment-demo.jpg',
+            alt: l('Frame from the LXC deployment demonstration', 'Fotograma de la demostración del despliegue con LXC'),
+            width: 960, height: 540,
+          },
+        },
+      ],
+      report: {
+        view: 'https://drive.google.com/file/d/12ZI3LPpn_P1EZGyxSkUBv2u9vX0GfPrV/view',
+        download: 'https://drive.google.com/uc?export=download&id=12ZI3LPpn_P1EZGyxSkUBv2u9vX0GfPrV',
+      },
+    },
   },
   {
     id: 'compiler-design',
