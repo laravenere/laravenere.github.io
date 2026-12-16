@@ -1,0 +1,56 @@
+@let lang = language();
+@let item = study();
+
+<section class="detail-section" aria-labelledby="sentiment-context">
+  <h2 id="sentiment-context">{{ copy.context[lang] }}</h2>
+  <p>UNICEN · <span lang="en">Neuroscience of Learning Machines</span> · 2024</p>
+</section>
+
+<section class="detail-section" aria-labelledby="sentiment-overview">
+  <h2 id="sentiment-overview">{{ copy.overview[lang] }}</h2>
+  <p>{{ summary()[lang] }}</p>
+</section>
+
+<section class="detail-section" aria-labelledby="sentiment-methodology">
+  <h2 id="sentiment-methodology">{{ copy.methodology[lang] }}</h2>
+  <div class="method">
+    <p class="method-node endpoint">{{ copy.dataset[lang] }}</p>
+    <div class="method-branches">
+      <div class="method-node">
+        <p class="eyebrow">{{ copy.own[lang] }}</p>
+        <h3>{{ copy.keras[lang] }}</h3>
+        <p>{{ copy.kerasSteps[lang] }}</p>
+      </div>
+      <div class="method-node">
+        <p class="eyebrow">{{ copy.reference[lang] }}</p>
+        <h3>DistilBERT</h3>
+        <p>{{ copy.distilbert[lang] }}</p>
+      </div>
+    </div>
+    <p class="method-node endpoint">{{ copy.compare[lang] }}</p>
+  </div>
+</section>
+
+<portfolio-project-engineering [overview]="item.engineering" [language]="lang">
+  <section class="detail-section" aria-labelledby="sentiment-pipeline">
+    <h2 id="sentiment-pipeline">{{ copy.pipeline[lang] }}</h2>
+    <ol class="pipeline" role="list">
+      @for (stage of pipeline; track stage.title.en) {
+        <li class="method-node">
+          <h3>{{ stage.title[lang] }}</h3>
+          <p>{{ stage.detail[lang] }}</p>
+          @if (!$last) { <span class="pipeline-arrow" aria-hidden="true">→</span> }
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="detail-section" aria-labelledby="sentiment-learnings">
+    <h2 id="sentiment-learnings">{{ copy.learning[lang] }}</h2>
+    <ul class="learnings">
+      @for (learning of learnings; track learning.en) {
+        <li>{{ learning[lang] }}</li>
+      }
+    </ul>
+  </section>
+</portfolio-project-engineering>
