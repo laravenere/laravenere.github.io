@@ -33,6 +33,34 @@
   line-height: 1;
 }
 
+.step-return {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: .55rem;
+  color: var(--accent);
+  font-size: .85rem;
+}
+.step-return span:first-child { font-size: 1rem; }
+
+@media (min-width: 48rem) {
+  .step-return {
+    position: relative;
+    justify-content: center;
+    min-height: 1.7rem;
+    margin: 0 9%;
+    border: 1px solid currentColor;
+    border-top: 0;
+    border-radius: 0 0 .3rem .3rem;
+  }
+  .step-return span:first-child {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -20%);
+  }
+}
+
 .contributions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -47,17 +75,17 @@
 .contributions span { color: var(--accent); width: 1.2rem; flex: 0 0 1.2rem; text-align: center; }
 
 @media (min-width: 42rem) {
-  .step:nth-child(4) { grid-area: 2 / 3; }
-  .step:nth-child(5) { grid-area: 2 / 2; }
-  .step:nth-child(6) { grid-area: 2 / 1; }
+  .steps:not(.steps-linear) .step:nth-child(4) { grid-area: 2 / 3; }
+  .steps:not(.steps-linear) .step:nth-child(5) { grid-area: 2 / 2; }
+  .steps:not(.steps-linear) .step:nth-child(6) { grid-area: 2 / 1; }
 
-  .step:nth-child(3) .arrow {
+  .steps:not(.steps-linear) .step:nth-child(3) .arrow {
     top: calc(100% + .725rem);
     left: 50%;
     transform: translate(-50%, -50%) rotate(90deg);
   }
 
-  .step:nth-child(4) .arrow, .step:nth-child(5) .arrow {
+  .steps:not(.steps-linear) .step:nth-child(4) .arrow, .steps:not(.steps-linear) .step:nth-child(5) .arrow {
     left: -.725rem;
     transform: translate(-50%, -50%) rotate(180deg);
   }
@@ -75,4 +103,22 @@
 
 @media (max-width: 23rem) {
   .contributions { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 48rem) {
+  .steps-linear {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .steps-linear .step { flex-direction: column; gap: .25rem; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 47.999rem) {
+  .steps-linear { grid-template-columns: 1fr; }
+  .steps-linear .arrow {
+    top: calc(100% + .725rem);
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
 }

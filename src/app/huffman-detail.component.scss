@@ -1,0 +1,22 @@
+:host { display: block; }
+section > p { max-width: 72ch; margin-top: .55rem; color: var(--muted); }
+section > h3 { margin-top: .8rem; font-size: .95rem; }
+.code-examples, .compression { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: .7rem; }
+.code-group, figure { margin: 0; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--surface); }
+.code-group dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; margin-top: .4rem; font-size: .86rem; }
+.code-group code { color: var(--accent); }
+figcaption { font-weight: 650; }
+figure dt { margin-top: .45rem; color: var(--muted); font-size: .85rem; }
+figure dd { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.bar { display: block; height: .42rem; margin-top: .15rem; border-radius: .12rem; background: var(--muted); }
+.bar.encoded { background: var(--accent); }
+table { width: 100%; max-width: 45rem; margin-top: .7rem; border-collapse: collapse; font-size: .88rem; }
+thead { background: var(--tint); }
+th, td { padding: .45rem; border-bottom: 1px solid var(--line); text-align: start; }
+th small { display: block; color: var(--muted); font-weight: 400; }
+td { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 34rem) {
+  .code-examples, .compression { grid-template-columns: 1fr; }
+  th, td { padding: .35rem .2rem; font-size: .79rem; }
+}

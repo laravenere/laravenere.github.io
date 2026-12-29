@@ -83,29 +83,6 @@ export const personalProjects: readonly Project[] = [
 
 export const academicProjects: readonly Project[] = [
   {
-    id: 'amazon-review-sentiment-analysis',
-    title: l('Amazon Review Sentiment Analysis: Neural Networks vs. DistilBERT', 'Análisis de sentimientos en reseñas de Amazon: redes neuronales frente a DistilBERT'),
-    category: l('Academic project · Natural language processing', 'Proyecto académico · Procesamiento del lenguaje natural'),
-    summary: l(
-      'A comparative NLP study exploring neural networks implemented with TensorFlow/Keras and a pretrained DistilBERT reference model for binary sentiment classification of Amazon product reviews.',
-      'Estudio comparativo de procesamiento del lenguaje natural que explora una red neuronal implementada con TensorFlow/Keras y un modelo DistilBERT preentrenado de referencia para clasificar reseñas de productos de Amazon en dos categorías de sentimiento.',
-    ),
-    sentimentStudy: {
-      engineering: {
-        contributionsTitle: l('Key Technical Contributions', 'Contribuciones técnicas principales'),
-        contributions: [
-          { label: l('Text preprocessing and tokenization', 'Preprocesamiento y tokenización de texto'), icon: '≡' },
-          { label: l('Binary sentiment classification', 'Clasificación binaria de sentimientos'), icon: '⇄' },
-          { label: l('Neural network implementation', 'Implementación de una red neuronal'), icon: '‹›' },
-          { label: l('Model training and evaluation', 'Entrenamiento y evaluación del modelo'), icon: '↻' },
-          { label: l('Performance analysis', 'Análisis de rendimiento'), icon: '↗' },
-          { label: l('Transformer-based approach analysis', 'Análisis del enfoque basado en transformers'), icon: '◇' },
-        ],
-        stack: ['Python', 'TensorFlow', 'Keras', 'Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'Seaborn', 'Google Colab', l('NLP', 'PLN')],
-      },
-    },
-  },
-  {
     id: 'ecommerce-management-system',
     title: l('Full-Stack E-commerce System & Containerization', 'Sistema full stack de comercio electrónico y contenerización'),
     originalTitle: 'Desarrollo y Análisis de un Sistema de Gestión de Compras Online: Una Integración de Web y Sistemas Operativos',
@@ -157,25 +134,185 @@ export const academicProjects: readonly Project[] = [
     },
   },
   {
+    id: 'personal-chatbot',
+    category: l('Selected academic work', 'Trabajo académico seleccionado'),
+    title: l('Context-Aware AI Chatbot', 'Chatbot de IA con gestión de contexto'),
+    summary: l(
+      'An individual project at UNICEN (2022) that used Rasa to recognize intents and entities, retain context during a Telegram conversation, and respond based on user identity, expressed mood and scheduling availability.',
+      'Proyecto individual de la UNICEN (2022) que utilizó Rasa para reconocer intenciones y entidades, mantener el contexto durante una conversación en Telegram y responder según la identidad del usuario, el estado de ánimo expresado y la disponibilidad horaria.',
+    ),
+    chatbotDetail: {
+      stepLayout: 'linear',
+      approachTitle: l('System Architecture', 'Arquitectura del sistema'),
+      returnLabel: l('Send response back to Telegram', 'Enviar la respuesta de vuelta a Telegram'),
+      steps: [
+        { label: l('Telegram', 'Telegram'), description: l('Receives messages through a webhook', 'Recibe mensajes mediante un webhook') },
+        { label: l('Rasa NLU', 'Rasa NLU'), description: l('Recognizes intents and extracts entities', 'Reconoce intenciones y extrae entidades') },
+        { label: l('Dialogue Management', 'Gestión del diálogo'), description: l('Stories, Rules, Slots & Trackers maintain context and guide the next action', 'Stories, Rules, Slots y Trackers mantienen el contexto y guían la siguiente acción') },
+        { label: l('Python Custom Actions', 'Acciones personalizadas en Python'), description: l('Integrate with Prolog and JSON files', 'Se integran con Prolog y archivos JSON') },
+      ],
+      contributionsTitle: l('Core Features', 'Funciones principales'),
+      contributions: [
+        { label: l('Intent recognition', 'Reconocimiento de intenciones'), icon: '◇' },
+        { label: l('Entity extraction', 'Extracción de entidades'), icon: '≡' },
+        { label: l('Context retention across turns', 'Persistencia del contexto entre turnos'), icon: '↻' },
+        { label: l('Personalized responses', 'Personalización de respuestas'), icon: '▤' },
+        { label: l('User identification', 'Identificación del usuario'), icon: '◎' },
+        { label: l('Schedule availability checks', 'Validación de disponibilidad horaria'), icon: '✓' },
+      ],
+      stack: ['Python', 'Rasa', 'Prolog', l('NLP', 'PLN'), 'JSON', 'YAML', 'Telegram Bot API', 'ngrok'],
+    },
+  },
+  {
     id: 'compiler-design',
     title: l('Compiler Design and Implementation', 'Diseño e implementación de un compilador'),
     originalTitle: 'Diseño de Compiladores I — Trabajo Práctico Especial',
     category: l('Computer science · Academic project', 'Ciencias de la computación · Proyecto académico'),
-    summary: l('An academic compiler project covering programming language processing and concepts including lexical analysis, syntax analysis, formal grammars and parsing.', 'Proyecto académico de compiladores centrado en el procesamiento de lenguajes de programación, con conceptos de análisis léxico y sintáctico, gramáticas formales y parsing.'),
+    summary: l(
+      'A team project at UNICEN (2023) that implemented a compiler in Java with a Yacc grammar. It processed source code through lexical, syntactic and semantic analysis, built an intermediate representation and generated 32-bit x86 assembly with runtime checks for division by zero and arithmetic overflow.',
+      'Proyecto grupal de la UNICEN (2023) en el que implementamos un compilador en Java con una gramática Yacc. Procesaba el código fuente mediante análisis léxico, sintáctico y semántico, construía una representación intermedia y generaba ensamblador x86 de 32 bits con comprobaciones en tiempo de ejecución para la división por cero y el desbordamiento aritmético.',
+    ),
+    compilerDetail: {
+      approachTitle: l('Compiler Architecture', 'Arquitectura del compilador'),
+      steps: [
+        { label: l('Source Code', 'Código fuente'), description: l('Input program', 'Programa de entrada') },
+        { label: l('Lexical Analysis', 'Análisis léxico'), description: l('Token recognition', 'Reconocimiento de tokens') },
+        { label: l('Syntax Analysis', 'Análisis sintáctico'), description: l('Parsing with a Yacc grammar', 'Análisis con una gramática Yacc') },
+        { label: l('Semantic Analysis', 'Análisis semántico'), description: l('Scope and type checks', 'Verificación de ámbitos y tipos') },
+        { label: l('Intermediate Representation', 'Representación intermedia'), description: l('Tree-based intermediate representation for code generation', 'Representación intermedia en forma de árbol para generar código') },
+        { label: l('Assembly Code Generation', 'Generación de código ensamblador'), description: l('32-bit x86 assembly and runtime checks', 'Ensamblador x86 de 32 bits y comprobaciones en ejecución') },
+      ],
+      contributionsTitle: l('Key Technical Contributions', 'Contribuciones técnicas principales'),
+      contributions: [
+        { label: l('Finite automata and transition matrices', 'Autómatas finitos y matrices de transición'), icon: '⇄' },
+        { label: l('Token recognition', 'Reconocimiento de tokens'), icon: '‹›' },
+        { label: l('Formal grammars and parser conflict resolution', 'Gramáticas formales y resolución de conflictos del analizador sintáctico'), icon: '≡' },
+        { label: l('Symbol table and scope management', 'Tabla de símbolos y gestión de ámbitos'), icon: '▤' },
+        { label: l('Type checking and implicit conversions', 'Validación de tipos y conversiones implícitas'), icon: '◇' },
+      ],
+      stack: ['Java', 'Yacc', l('32-bit x86 assembly', 'Ensamblador x86 de 32 bits')],
+    },
   },
   {
-    id: 'spell-checker',
-    title: l('Spell Checker', 'Corrector ortográfico'),
-    originalTitle: 'Trabajo Final Taller de Programación Java — Spell Checker',
-    category: l('Java development · Academic project', 'Desarrollo en Java · Proyecto académico'),
-    summary: l('A Java spell-checking application built for an advanced university programming workshop, applying object-oriented design and algorithms to text processing.', 'Corrector ortográfico en Java desarrollado para un taller universitario avanzado, con diseño orientado a objetos y algoritmos aplicados al procesamiento de texto.'),
-    topics: ['Java'],
+    id: 'amazon-review-sentiment-analysis',
+    title: l('Amazon Review Sentiment Analysis: Neural Networks vs. DistilBERT', 'Análisis de sentimientos en reseñas de Amazon: redes neuronales frente a DistilBERT'),
+    category: l('Academic project · Natural language processing', 'Proyecto académico · Procesamiento del lenguaje natural'),
+    summary: l(
+      'A comparative NLP study exploring neural networks implemented with TensorFlow/Keras and a pretrained DistilBERT reference model for binary sentiment classification of Amazon product reviews.',
+      'Estudio comparativo de procesamiento del lenguaje natural que explora una red neuronal implementada con TensorFlow/Keras y un modelo DistilBERT preentrenado de referencia para clasificar reseñas de productos de Amazon en dos categorías de sentimiento.',
+    ),
+    sentimentStudy: {
+      engineering: {
+        contributionsTitle: l('Key Technical Contributions', 'Contribuciones técnicas principales'),
+        contributions: [
+          { label: l('Text preprocessing and tokenization', 'Preprocesamiento y tokenización de texto'), icon: '≡' },
+          { label: l('Binary sentiment classification', 'Clasificación binaria de sentimientos'), icon: '⇄' },
+          { label: l('Neural network implementation', 'Implementación de una red neuronal'), icon: '‹›' },
+          { label: l('Model training and evaluation', 'Entrenamiento y evaluación del modelo'), icon: '↻' },
+          { label: l('Performance analysis', 'Análisis de rendimiento'), icon: '↗' },
+          { label: l('Transformer-based approach analysis', 'Análisis del enfoque basado en transformers'), icon: '◇' },
+        ],
+        stack: ['Python', 'TensorFlow', 'Keras', 'Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'Seaborn', 'Google Colab', l('NLP', 'PLN')],
+      },
+    },
   },
 ];
 
 export const selectedWork: readonly Project[] = [
-  { id: 'algorithm-design-backtracking', category: l('Selected academic work', 'Trabajo académico seleccionado'), title: l('Algorithm Design — Backtracking', 'Diseño de algoritmos — Backtracking'), summary: l('Applied backtracking techniques to solve computational problems.', 'Aplicación de técnicas de backtracking a problemas computacionales.') },
-  { id: 'mips-processor', category: l('Selected academic work', 'Trabajo académico seleccionado'), title: l('MIPS Processor Development', 'Desarrollo de un procesador MIPS'), summary: l('Computer architecture lab focused on processor design and low-level computing.', 'Laboratorio de arquitectura de computadoras centrado en el diseño de procesadores y la computación de bajo nivel.') },
-  { id: 'information-theory-signal-analysis', category: l('Selected academic work', 'Trabajo académico seleccionado'), title: l('Information Theory and Signal Analysis', 'Teoría de la información y análisis de señales'), summary: l('Analyzed signals from telescope luminosity sensors across Argentina using probability distributions, entropy, Huffman coding, average code length and coding efficiency.', 'Análisis de señales de sensores de luminosidad de telescopios en Argentina mediante distribuciones de probabilidad, entropía, codificación de Huffman, longitud media de código y eficiencia de codificación.') },
-  { id: 'personal-chatbot', category: l('Selected academic work', 'Trabajo académico seleccionado'), title: l('AI-Powered Personal Chatbot', 'Chatbot personal con IA'), summary: l('An exploratory academic programming project about building a personal chatbot with AI.', 'Proyecto académico exploratorio de programación para crear un chatbot personal con IA.') },
+  {
+    id: 'spell-checker',
+    title: l('Spell Checker: Text Processing & Correction Algorithms', 'Corrector ortográfico: procesamiento de texto y algoritmos de corrección'),
+    originalTitle: 'Trabajo Final Taller de Programación Java — Spell Checker',
+    category: l('Java development · Academic project', 'Desarrollo en Java · Proyecto académico'),
+    summary: l(
+      'A Java spell checker developed at UNICEN in 2024. The project explores three correction strategies and two dictionary implementations while preserving punctuation and capitalization in the corrected text.',
+      'Corrector ortográfico en Java desarrollado en la UNICEN en 2024. El proyecto explora tres estrategias de corrección y dos implementaciones del diccionario, y conserva la puntuación y las mayúsculas y minúsculas en el texto corregido.',
+    ),
+    spellCheckerDetail: {
+      approachTitle: l('Text Processing Pipeline', 'Flujo de procesamiento de texto'),
+      steps: [
+        { label: l('Text Input', 'Entrada de texto'), description: l('Read characters with Java Reader', 'Lectura de caracteres con Java Reader') },
+        { label: l('Tokenization', 'Tokenización'), description: l('Identify words and punctuation', 'Identificación de palabras y puntuación') },
+        { label: l('Dictionary Lookup', 'Búsqueda en el diccionario'), description: l('Case-insensitive lookup', 'Búsqueda sin distinguir mayúsculas y minúsculas') },
+        { label: l('Correction Strategy', 'Estrategia de corrección'), description: l('Apply the selected corrector only to unknown words', 'Aplicar el corrector seleccionado solo a palabras desconocidas') },
+        { label: l('Corrected Output', 'Texto corregido'), description: l('Preserve punctuation and capitalization', 'Conservación de la puntuación y la capitalización') },
+      ],
+      contributionsTitle: l('Key Technical Contributions', 'Contribuciones técnicas principales'),
+      contributions: [
+        { label: l('Object-oriented programming', 'Programación orientada a objetos'), icon: '◇' },
+        { label: l('Tokenization with Java Reader', 'Tokenización con Java Reader'), icon: '≡' },
+        { label: l('Text processing with Java Streams', 'Procesamiento de texto con Java Streams'), icon: '⇄' },
+        { label: l('Case-insensitive dictionary lookup', 'Búsquedas sin distinguir mayúsculas y minúsculas'), icon: 'Aa' },
+        { label: l('Punctuation and capitalization preservation', 'Preservación de la puntuación y la capitalización'), icon: '¶' },
+        { label: l('Logic reuse through inheritance', 'Reutilización de lógica mediante herencia'), icon: '↳' },
+        { label: l('Automated unit tests', 'Pruebas unitarias automatizadas'), icon: '✓' },
+      ],
+      stack: ['Java', 'Java Collections', 'Java Streams', l('OOP', 'POO'), l('Unit Testing', 'Pruebas unitarias')],
+    },
+  },
+  {
+    id: 'algorithm-design-backtracking',
+    category: l('Selected academic work', 'Trabajo académico seleccionado'),
+    title: l('Resource Allocation: Backtracking & Heuristic Optimization', 'Asignación de recursos: backtracking y optimización heurística'),
+    summary: l(
+      'A team project at UNICEN (2021) comparing exhaustive search, pruning and sorting-based heuristics for allocating limited library resources.',
+      'Proyecto grupal de la UNICEN (2021) que compara búsqueda exhaustiva, poda y heurísticas de ordenamiento para asignar recursos limitados de una biblioteca.',
+    ),
+    allocationStudy: {
+      pruning: { exhaustive: 537, pruned: 37, passed: 3 },
+      heuristic: { pruned: 18067, heuristic: 8, passed: 3, students: 5, threshold: 40 },
+    },
+  },
+  {
+    id: 'information-theory-signal-analysis',
+    category: l('Selected academic work', 'Trabajo académico seleccionado'),
+    title: l('Information Theory & Huffman Data Compression', 'Teoría de la información y compresión de datos con Huffman'),
+    summary: l(
+      'A team project at UNICEN (2023) that analyzed two luminosity sensor signals. We implemented Huffman coding in Java and compared code lengths and efficiency against the signals’ probability distributions and Shannon entropy.',
+      'Proyecto grupal de la UNICEN (2023) en el que analizamos dos señales de sensores de luminosidad. Implementamos Huffman en Java y analizamos las longitudes de los códigos y su eficiencia a partir de las distribuciones de probabilidad y la entropía de Shannon.',
+    ),
+    huffmanDetail: {
+      approachTitle: l('Data Processing Pipeline', 'Flujo de procesamiento de datos'),
+      stepLayout: 'linear',
+      steps: [
+        { label: l('Signal Data', 'Datos de las señales'), description: l('Read observed symbols', 'Leer los símbolos observados') },
+        { label: l('Probability Distribution', 'Distribución de probabilidad'), description: l('Convert symbol counts to probabilities', 'Convertir frecuencias en probabilidades') },
+        { label: l('Huffman Tree Construction', 'Construcción del árbol de Huffman'), description: l('Merge the least probable nodes first', 'Combinar primero los nodos menos probables') },
+        { label: l('Variable-Length Encoding', 'Codificación de longitud variable'), description: l('Assign bit strings from paths in the tree', 'Asignar secuencias de bits a partir de rutas del árbol') },
+        { label: l('Efficiency Analysis', 'Análisis de eficiencia'), description: l('Compare entropy and average code length', 'Comparar la entropía y la longitud media') },
+      ],
+      stackTitle: l('Technologies & Concepts', 'Tecnologías y conceptos'),
+      stack: ['Java', l('Huffman Coding', 'Codificación de Huffman'), l('Binary Trees', 'Árboles binarios'), l('Priority Queues', 'Colas de prioridad'), l('Shannon Entropy', 'Entropía de Shannon'), l('Statistical Sampling', 'Muestreo estadístico')],
+    },
+  },
+  {
+    id: 'mips-processor',
+    category: l('Selected academic work', 'Trabajo académico seleccionado'),
+    title: l('MIPS Processor Design & Pipeline Architecture', 'Diseño de un procesador MIPS y arquitectura del pipeline'),
+    summary: l(
+      'A 2022 Computer Architecture lab project at UNICEN focused on implementing and simulating a five-stage MIPS processor in VHDL. The design moved branch resolution from Memory Access to Instruction Decode.',
+      'Proyecto del laboratorio de Arquitectura de Computadoras de la UNICEN (2022) centrado en implementar y simular en VHDL un procesador MIPS de cinco etapas. El diseño trasladó la resolución de saltos de Acceso a memoria a Decodificación de instrucciones.',
+    ),
+    mipsDetail: {
+      stepLayout: 'linear',
+      stackTitle: l('Technologies & Concepts', 'Tecnologías y conceptos'),
+      approachTitle: l('Processor Architecture', 'Arquitectura del procesador'),
+      steps: [
+        { label: l('Instruction Fetch (IF)', 'Búsqueda de instrucción (IF)'), description: l('Fetch the instruction at the Program Counter', 'Leer la instrucción indicada por el contador de programa') },
+        { label: l('Instruction Decode (ID)', 'Decodificación de instrucción (ID)'), description: l('Decode the instruction, read registers and resolve branches', 'Decodificar la instrucción, leer registros y resolver saltos') },
+        { label: l('Execute (EX)', 'Ejecución (EX)'), description: l('Run the ALU operation or compute a memory address', 'Ejecutar la operación de la ALU o calcular una dirección de memoria') },
+        { label: l('Memory Access (MEM)', 'Acceso a memoria (MEM)'), description: l('Read or write data memory as needed', 'Leer o escribir la memoria de datos según la instrucción') },
+        { label: l('Write Back (WB)', 'Escritura en registros (WB)'), description: l('Write the result to the destination register', 'Escribir el resultado en el registro de destino') },
+      ],
+      contributionsTitle: l('Key Technical Contributions', 'Contribuciones técnicas principales'),
+      contributions: [
+        { label: l('Processor implementation in VHDL', 'Implementación del procesador en VHDL'), icon: '‹›' },
+        { label: l('Control unit design', 'Diseño de la unidad de control'), icon: '◇' },
+        { label: l('ALU operation control', 'Control de operaciones de la ALU'), icon: '+' },
+        { label: l('Signal propagation between pipeline stages', 'Gestión de señales entre etapas del pipeline'), icon: '⇄' },
+        { label: l('Multiplexers and pipeline registers', 'Multiplexores y registros del pipeline'), icon: '▤' },
+      ],
+      stack: ['VHDL', 'MIPS', l('Digital Logic', 'Lógica digital'), l('Computer Architecture', 'Arquitectura de computadoras'), 'MARS'],
+    },
+  },
 ];

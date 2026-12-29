@@ -1,0 +1,16 @@
+:host { display: block; }
+section > p { max-width: 70ch; margin-top: .5rem; color: var(--muted); }
+.conversation {
+  display: grid;
+  gap: .55rem;
+  max-width: 36rem;
+  margin: .75rem 0 0;
+  padding: .75rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+.conversation li { justify-self: start; max-width: 90%; padding: .4rem .65rem; border-radius: .35rem; background: var(--surface); }
+.conversation li.bot { justify-self: end; background: var(--tint); }
+.conversation span { display: block; color: var(--accent); font-size: .77rem; font-weight: 650; }
+.conversation li p { font-size: .9rem; }

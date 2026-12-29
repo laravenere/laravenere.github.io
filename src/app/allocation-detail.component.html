@@ -1,0 +1,70 @@
+@let lang = language();
+@let pruning = study().pruning;
+@let heuristic = study().heuristic;
+
+<section class="detail-section" aria-labelledby="allocation-problem">
+  <h2 id="allocation-problem">{{ copy.problem[lang] }}</h2>
+  <p>{{ copy.objective[lang] }}</p>
+</section>
+
+<section class="detail-section" aria-labelledby="allocation-strategies">
+  <h2 id="allocation-strategies">{{ copy.strategies[lang] }}</h2>
+  <dl class="strategies">
+    @for (strategy of strategies; track strategy.title.en) {
+      <dt>{{ strategy.title[lang] }}</dt>
+      <dd>{{ strategy.text[lang] }}</dd>
+    }
+  </dl>
+</section>
+
+<section class="detail-section" aria-labelledby="allocation-results">
+  <h2 id="allocation-results">{{ copy.results[lang] }}</h2>
+  <div class="results-layout">
+    <figure>
+      <figcaption>{{ copy.states[lang] }}</figcaption>
+      <dl class="chart">
+        <dt>{{ copy.withoutPruning[lang] }}</dt>
+        <dd><span>{{ formatStates().format(pruning.exhaustive) }}</span><div class="bar" aria-hidden="true"></div></dd>
+        <dt>{{ copy.withPruning[lang] }}</dt>
+        <dd><span>{{ formatStates().format(pruning.pruned) }}</span><div class="bar" [style.width.%]="100 * pruning.pruned / pruning.exhaustive" aria-hidden="true"></div></dd>
+      </dl>
+    </figure>
+    <p class="reduction">
+      <strong>{{ reduction() }}</strong>
+      <span>{{ copy.reduction[lang] }}</span>
+      <span>{{ copy.passed[lang] }}: {{ pruning.passed }}</span>
+    </p>
+  </div>
+</section>
+
+<section class="detail-section" aria-labelledby="allocation-heuristic">
+  <h2 id="allocation-heuristic">{{ copy.heuristicComparison[lang] }}</h2>
+  <p>{{ copy.passingScore[lang] }}: {{ heuristic.threshold }}</p>
+  <table aria-labelledby="allocation-heuristic">
+    <thead>
+      <tr><td></td><th scope="col">{{ copy.states[lang] }}</th><th scope="col">{{ copy.passed[lang] }}</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">{{ copy.withPruning[lang] }}</th>
+        <td>{{ formatStates().format(heuristic.pruned) }}</td>
+        <td>{{ heuristic.passed }}/{{ heuristic.students }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ copy.heuristic[lang] }}</th>
+        <td>{{ formatStates().format(heuristic.heuristic) }}</td>
+        <td>{{ heuristic.passed }}/{{ heuristic.students }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="detail-section" aria-labelledby="allocation-tradeoff">
+  <h2 id="allocation-tradeoff">{{ copy.tradeoff[lang] }}</h2>
+  <p>{{ copy.interpretation[lang] }}</p>
+  <ul class="topics" role="list">
+    @for (topic of topics; track topic.en) {
+      <li>{{ topic[lang] }}</li>
+    }
+  </ul>
+</section>
