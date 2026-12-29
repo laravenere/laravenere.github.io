@@ -14,8 +14,11 @@ export class EcommerceDetailComponent {
   readonly language = input.required<Language>();
 
   protected readonly copy = {
-    context: l('Academic Context', 'Contexto académico'),
-    course: l('Web Development & Operating Systems', 'Desarrollo web y sistemas operativos'),
+    background: l('Project Background', 'Origen del proyecto'),
+    backgroundText: l(
+      'I started this project as a personal initiative, building on a backend I had developed during a Java and Spring Boot bootcamp. I later expanded it as part of Web Development and Operating Systems at UNICEN (2024), adding a frontend and integrating the infrastructure needed to run the full-stack application in containers.',
+      'El proyecto surgió como una iniciativa personal a partir de un backend que había desarrollado durante un bootcamp de Java y Spring Boot. Luego lo amplié en el contexto de Desarrollo Web y Sistemas Operativos en la UNICEN (2024), incorporando un frontend e integrando la infraestructura necesaria para ejecutar la aplicación full stack en contenedores.',
+    ),
     overview: l('Overview', 'Resumen'),
     architecture: l('Architecture Overview', 'Arquitectura general'),
     logical: l('Application layers', 'Capas de la aplicación'),

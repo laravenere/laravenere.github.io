@@ -1,6 +1,6 @@
 @let locale = lang();
 <div class="shell section project-detail">
-  <a class="back-link" routerLink="/projects" queryParamsHandling="preserve">
+  <a class="back-link" routerLink="/projects" queryParamsHandling="merge" [queryParams]="backQuery()">
     <span aria-hidden="true">←</span> {{ back[locale] }}
   </a>
   @if (project(); as item) {

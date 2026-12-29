@@ -1,0 +1,14 @@
+:host { display: block; }
+section > p { max-width: 72ch; margin-top: .5rem; color: var(--muted); }
+.features, .roles { display: grid; gap: .7rem; margin-top: .85rem; }
+.features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.features > div { padding-top: .5rem; border-top: 1px solid var(--line); }
+.features dt { font-weight: 650; }
+.features dd, .roles p { margin-top: .22rem; color: var(--muted); font-size: .88rem; }
+.roles { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; }
+.roles li { padding: .85rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); }
+.roles h3 { font-size: 1rem; }
+.roles .role-scope { margin-block: .3rem .45rem; color: var(--accent); font-weight: 600; }
+
+@media (max-width: 44rem) { .roles { grid-template-columns: 1fr; } }
+@media (max-width: 33rem) { .features { grid-template-columns: 1fr; } }

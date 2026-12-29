@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 import { Language, localize as l, Project } from './models';
 import { copy } from './profile';
 import { ProjectEngineeringComponent } from './project-engineering.component';
+import { TreatmentTrackerDetailComponent } from './treatment-tracker-detail.component';
 import { HuffmanDetailComponent } from './huffman-detail.component';
 import { ChatbotDetailComponent } from './chatbot-detail.component';
 import { MipsDetailComponent } from './mips-detail.component';
@@ -15,7 +16,7 @@ import { ResourceLinksComponent } from './resource-links.component';
 
 @Component({
   selector: 'portfolio-project',
-  imports: [ResourceLinksComponent, ProjectEngineeringComponent, ThesisDetailComponent, SentimentDetailComponent, EcommerceDetailComponent, CompilerDetailComponent, SpellCheckerDetailComponent, AllocationDetailComponent, MipsDetailComponent, ChatbotDetailComponent, HuffmanDetailComponent],
+  imports: [ResourceLinksComponent, ProjectEngineeringComponent, ThesisDetailComponent, SentimentDetailComponent, EcommerceDetailComponent, CompilerDetailComponent, SpellCheckerDetailComponent, AllocationDetailComponent, MipsDetailComponent, ChatbotDetailComponent, HuffmanDetailComponent, TreatmentTrackerDetailComponent],
   styles: `
     .thesis-heading h1 { font-size: clamp(1.65rem, 4vw, 2.6rem); }
     .thesis-institution { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
@@ -35,7 +36,7 @@ import { ResourceLinksComponent } from './resource-links.component';
         } @else if (!item.sentimentStudy && !item.ecommerceDetail) {
           <p class="project-summary">{{ item.summary[lang] }}</p>
         }
-        @if (item.topics; as topics) {
+        @if (item.id !== 'leukemia-treatment-tracker' && item.topics; as topics) {
           <ul class="topics" role="list">
             @for (topic of topics; track $index) {
               <li>{{ typeof topic === 'string' ? topic : topic[lang] }}</li>
@@ -62,6 +63,9 @@ import { ResourceLinksComponent } from './resource-links.component';
         <portfolio-chatbot-detail [overview]="chatbot" [language]="lang" />
       } @else if (item.huffmanDetail; as huffman) {
         <portfolio-huffman-detail [overview]="huffman" [language]="lang" />
+      } @else if (item.id === 'leukemia-treatment-tracker') {
+        <portfolio-treatment-tracker-detail [language]="lang" [screenshots]="item.screenshots ?? []"
+          [stack]="item.topics ?? []" />
       } @else {
         @if (item.engineering; as engineering) {
           <portfolio-project-engineering [overview]="engineering" [language]="lang" />

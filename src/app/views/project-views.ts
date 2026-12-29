@@ -36,6 +36,12 @@ export class ProjectsView {
 })
 export class ProjectDetailView {
   readonly slug = input<string>();
+  private readonly query = toSignal(inject(ActivatedRoute).queryParamMap);
+  protected readonly backQuery = computed(() =>
+    this.slug() === 'ecommerce-management-system' && this.query()?.get('category') === 'academic'
+      ? { category: 'personal' }
+      : undefined,
+  );
 
   protected readonly lang = inject(LanguageService).language;
   protected readonly project = computed(() => projectCatalog.find(entry => entry.project.id === this.slug())?.project);

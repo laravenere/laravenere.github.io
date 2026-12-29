@@ -66,27 +66,16 @@ export const personalProjects: readonly Project[] = [
     id: 'leukemia-treatment-tracker',
     title: l('Leukemia Treatment Tracker', 'Seguimiento del tratamiento de la leucemia'),
     category: l('Personal project', 'Proyecto personal'),
-    summary: l('A project I developed with a family member to make the daily information around acute lymphoblastic leukemia treatment easier to organize and follow.', 'Proyecto que desarrollé junto con un familiar para facilitar la organización y el seguimiento diario de la información sobre el tratamiento de la leucemia linfoblástica aguda.'),
-    problem: l('Treatment schedules, medications and daily observations are hard to follow when they are scattered.', 'Los horarios, los medicamentos y las observaciones diarias son difíciles de seguir cuando están dispersos.'),
-    approach: l('Bring schedules, medication organization and daily notes together in a clear view for day-to-day reference.', 'Reunir horarios, registro de medicamentos y notas diarias en una vista clara para la consulta cotidiana.'),
-    topics: [l('Daily tracking', 'Seguimiento diario'), l('Information organization', 'Organización de la información')],
+    summary: l(
+      'A workspace for following acute lymphoblastic leukemia treatment, with a calendar, medication tracking, daily records, lab results and a progress view. Each role sees the information shared with it.',
+      'Espacio para el seguimiento del tratamiento de la leucemia linfoblástica aguda, con calendario, registro de medicación, registro diario, resultados de laboratorio y una vista del progreso. Cada perfil ve la información que se comparte con él.',
+    ),
   },
-  {
-    id: 'todos-con-rosana',
-    title: l('Todos con Rosana', 'Todos con Rosana'),
-    category: l('Personal project · Social impact', 'Proyecto personal · Impacto social'),
-    summary: l('A public website for a family fundraising initiative, built to share information and make it easier for the community to help.', 'Sitio público para una iniciativa familiar de recaudación de fondos, creado para compartir información y facilitar el apoyo de la comunidad.'),
-    approach: l('Designed and launched an accessible site on GitHub Pages with analytics integration.', 'Diseñé y publiqué un sitio accesible en GitHub Pages con integración de analítica.'),
-    topics: ['GitHub Pages', l('Web analytics', 'Analítica web'), l('Accessibility', 'Accesibilidad')],
-  },
-];
-
-export const academicProjects: readonly Project[] = [
   {
     id: 'ecommerce-management-system',
     title: l('Full-Stack E-commerce System & Containerization', 'Sistema full stack de comercio electrónico y contenerización'),
     originalTitle: 'Desarrollo y Análisis de un Sistema de Gestión de Compras Online: Una Integración de Web y Sistemas Operativos',
-    category: l('Full-stack development · Academic project', 'Desarrollo full stack · Proyecto académico'),
+    category: l('Full-stack development · Personal project', 'Desarrollo full stack · Proyecto personal'),
     summary: l(
       'Design and development of a full-stack e-commerce application using Java, Spring Boot and Angular, integrating REST APIs, database persistence, concurrent processing, authentication and containerized deployment across Docker, Podman and LXC.',
       'Diseño y desarrollo de una aplicación full stack de comercio electrónico con Java, Spring Boot y Angular. El proyecto integró APIs REST, persistencia de datos, procesamiento concurrente, autenticación y despliegues en contenedores con Docker, Podman y LXC.',
@@ -133,6 +122,9 @@ export const academicProjects: readonly Project[] = [
       },
     },
   },
+];
+
+export const academicProjects: readonly Project[] = [
   {
     id: 'personal-chatbot',
     category: l('Selected academic work', 'Trabajo académico seleccionado'),
