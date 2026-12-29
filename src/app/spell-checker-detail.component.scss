@@ -1,0 +1,24 @@
+:host { display: block; }
+
+.note { color: var(--muted); font-size: .85rem; margin-top: .45rem; }
+.strategies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; align-items: start; margin-top: .7rem; }
+.strategy { padding: .6rem .7rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--surface); }
+.strategy h3 { font-size: .95rem; }
+.strategy p { margin-top: .25rem; }
+.strategy p, .strategy dt { color: var(--muted); font-size: .84rem; }
+.strategy dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .12rem .35rem; margin-top: .4rem; }
+.strategy dd { white-space: nowrap; }
+.strategy code { font-weight: 600; }
+.strategy mark { border-radius: .15rem; background: var(--tint); color: var(--accent); }
+.example-arrow { margin-inline: .25em; color: var(--muted); }
+
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: .75rem; font-size: .87rem; }
+thead { background: var(--tint); }
+th, td { padding: .55rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th:first-child { width: 27%; }
+td { color: var(--muted); }
+
+@media (max-width: 39rem) {
+  .strategies { grid-template-columns: 1fr; }
+  th, td { padding: .4rem; }
+}

@@ -1,0 +1,49 @@
+@let lang = language();
+<portfolio-project-engineering [overview]="overview()" [language]="lang">
+  <section class="detail-section" aria-labelledby="compiler-features">
+    <h2 id="compiler-features">{{ copy.features[lang] }}</h2>
+    <ul class="topics" role="list">
+      @for (feature of features; track feature.en) {
+        <li>{{ feature[lang] }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="detail-section" aria-labelledby="compiler-example">
+    <h2 id="compiler-example">{{ copy.example[lang] }}</h2>
+    <figure class="syntax-example">
+      <div class="example-diagram">
+        <div class="example-box">
+          <h3>{{ copy.source[lang] }}</h3>
+          <code>a + b * c</code>
+        </div>
+        <span class="example-arrow" aria-hidden="true">→</span>
+        <div class="example-box">
+          <h3>{{ copy.tree[lang] }}</h3>
+          <div class="tree-diagram">
+            <span class="tree-edge edge-left" aria-hidden="true"></span>
+            <span class="tree-edge edge-right" aria-hidden="true"></span>
+            <span class="tree-edge edge-inner" aria-hidden="true"></span>
+            <span class="tree-edge edge-outer" aria-hidden="true"></span>
+            <ul class="syntax-tree" role="list">
+              <li>
+                <code class="tree-node addition">+</code>
+                <ul role="list">
+                  <li><code class="tree-node operand-a">a</code></li>
+                  <li>
+                    <code class="tree-node multiplication">*</code>
+                    <ul role="list">
+                      <li><code class="tree-node operand-b">b</code></li>
+                      <li><code class="tree-node operand-c">c</code></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <figcaption>{{ copy.caption[lang] }}</figcaption>
+    </figure>
+  </section>
+</portfolio-project-engineering>

@@ -41,9 +41,13 @@ export interface Experience {
 }
 
 export interface EngineeringOverview {
+  approachTitle?: Localized;
+  stepLayout?: 'linear';
+  returnLabel?: Localized;
+  stackTitle?: Localized;
   steps?: readonly { label: Localized; description: Localized }[];
   contributionsTitle?: Localized;
-  contributions: readonly { label: Localized; icon: string }[];
+  contributions?: readonly { label: Localized; icon: string }[];
   functionalAreas?: readonly Localized[];
   stack: readonly (string | Localized)[];
 }
@@ -81,6 +85,11 @@ export interface EcommerceDetail {
   sourceCode?: string;
 }
 
+export interface AllocationStudy {
+  pruning: { exhaustive: number; pruned: number; passed: number };
+  heuristic: { pruned: number; heuristic: number; passed: number; students: number; threshold: number };
+}
+
 export interface Project {
   id: string;
   title: Localized;
@@ -93,6 +102,12 @@ export interface Project {
   thesisDetail?: ThesisDetail;
   sentimentStudy?: SentimentStudy;
   ecommerceDetail?: EcommerceDetail;
+  compilerDetail?: EngineeringOverview;
+  spellCheckerDetail?: EngineeringOverview;
+  allocationStudy?: AllocationStudy;
+  mipsDetail?: EngineeringOverview;
+  chatbotDetail?: EngineeringOverview;
+  huffmanDetail?: EngineeringOverview;
   originalTitle?: string;
   topics?: readonly (Localized | string)[];
   status?: Localized;

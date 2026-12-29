@@ -1,0 +1,25 @@
+@let lang = language();
+<portfolio-project-engineering [overview]="overview()" [language]="lang">
+  <section class="detail-section" aria-labelledby="chatbot-affective">
+    <h2 id="chatbot-affective">{{ copy.affective[lang] }}</h2>
+    <p>{{ copy.mood[lang] }}</p>
+  </section>
+
+  <section class="detail-section" aria-labelledby="chatbot-conversation">
+    <h2 id="chatbot-conversation">{{ copy.conversation[lang] }}</h2>
+    <p>{{ copy.conversationNote[lang] }}</p>
+    <ol class="conversation" role="list">
+      @for (turn of turns; track turn.text.en) {
+        <li [class.bot]="turn.speaker === 'bot'">
+          <span>{{ copy[turn.speaker][lang] }}</span>
+          <p>{{ turn.text[lang] }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="detail-section" aria-labelledby="chatbot-integration">
+    <h2 id="chatbot-integration">{{ copy.integration[lang] }}</h2>
+    <p>{{ copy.tests[lang] }}</p>
+  </section>
+</portfolio-project-engineering>

@@ -1,0 +1,54 @@
+@let lang = language();
+<portfolio-project-engineering [overview]="overview()" [language]="lang">
+  <section before-contributions class="detail-section" aria-labelledby="spell-strategies">
+    <h2 id="spell-strategies">{{ copy.strategies[lang] }}</h2>
+    <p class="note">{{ copy.examples[lang] }}</p>
+    <div class="strategies">
+      @for (strategy of strategies; track strategy.name.en) {
+        <article class="strategy">
+          <h3>{{ strategy.name[lang] }}</h3>
+          <p>{{ strategy.description[lang] }}</p>
+          <dl>
+            @for (example of strategy.examples; track example.operation.en) {
+              <dt>{{ example.operation[lang] }}</dt>
+              <dd>
+                @for (word of [example.input[lang], example.output[lang]]; track $index) {
+                  @if (!$first) { <span class="example-arrow">→</span> }
+                  <code>
+                    @for (part of word.split('|'); track $index) {
+                      @if ($odd) { <mark>{{ part }}</mark> }
+                      @else { <span>{{ part }}</span> }
+                    }
+                  </code>
+                }
+              </dd>
+            }
+          </dl>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section before-contributions class="detail-section" aria-labelledby="spell-comparison">
+    <h2 id="spell-comparison">{{ copy.comparison[lang] }}</h2>
+    <table aria-labelledby="spell-comparison" aria-describedby="spell-word-length">
+      <thead>
+        <tr>
+          <th scope="col">{{ copy.aspect[lang] }}</th>
+          <th scope="col">HashSet</th>
+          <th scope="col">Prefix Trie</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of dictionaryComparison; track row.aspect.en) {
+          <tr>
+            <th scope="row">{{ row.aspect[lang] }}</th>
+            <td>{{ row.hashSet[lang] }}</td>
+            <td>{{ row.trie[lang] }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p id="spell-word-length" class="note">{{ copy.length[lang] }}</p>
+  </section>
+</portfolio-project-engineering>

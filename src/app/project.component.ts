@@ -2,6 +2,12 @@ import { Component, input } from '@angular/core';
 import { Language, localize as l, Project } from './models';
 import { copy } from './profile';
 import { ProjectEngineeringComponent } from './project-engineering.component';
+import { HuffmanDetailComponent } from './huffman-detail.component';
+import { ChatbotDetailComponent } from './chatbot-detail.component';
+import { MipsDetailComponent } from './mips-detail.component';
+import { AllocationDetailComponent } from './allocation-detail.component';
+import { SpellCheckerDetailComponent } from './spell-checker-detail.component';
+import { CompilerDetailComponent } from './compiler-detail.component';
 import { EcommerceDetailComponent } from './ecommerce-detail.component';
 import { SentimentDetailComponent } from './sentiment-detail.component';
 import { ThesisDetailComponent } from './thesis-detail.component';
@@ -9,7 +15,7 @@ import { ResourceLinksComponent } from './resource-links.component';
 
 @Component({
   selector: 'portfolio-project',
-  imports: [ResourceLinksComponent, ProjectEngineeringComponent, ThesisDetailComponent, SentimentDetailComponent, EcommerceDetailComponent],
+  imports: [ResourceLinksComponent, ProjectEngineeringComponent, ThesisDetailComponent, SentimentDetailComponent, EcommerceDetailComponent, CompilerDetailComponent, SpellCheckerDetailComponent, AllocationDetailComponent, MipsDetailComponent, ChatbotDetailComponent, HuffmanDetailComponent],
   styles: `
     .thesis-heading h1 { font-size: clamp(1.65rem, 4vw, 2.6rem); }
     .thesis-institution { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
@@ -44,6 +50,18 @@ import { ResourceLinksComponent } from './resource-links.component';
         <portfolio-sentiment-detail [study]="study" [summary]="item.summary" [language]="lang" />
       } @else if (item.ecommerceDetail; as ecommerce) {
         <portfolio-ecommerce-detail [details]="ecommerce" [summary]="item.summary" [language]="lang" />
+      } @else if (item.compilerDetail; as compiler) {
+        <portfolio-compiler-detail [overview]="compiler" [language]="lang" />
+      } @else if (item.spellCheckerDetail; as spellChecker) {
+        <portfolio-spell-checker-detail [overview]="spellChecker" [language]="lang" />
+      } @else if (item.allocationStudy; as allocation) {
+        <portfolio-allocation-detail [study]="allocation" [language]="lang" />
+      } @else if (item.mipsDetail; as mips) {
+        <portfolio-mips-detail [overview]="mips" [language]="lang" />
+      } @else if (item.chatbotDetail; as chatbot) {
+        <portfolio-chatbot-detail [overview]="chatbot" [language]="lang" />
+      } @else if (item.huffmanDetail; as huffman) {
+        <portfolio-huffman-detail [overview]="huffman" [language]="lang" />
       } @else {
         @if (item.engineering; as engineering) {
           <portfolio-project-engineering [overview]="engineering" [language]="lang" />

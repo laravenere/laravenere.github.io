@@ -1,0 +1,31 @@
+@let lang = language();
+<portfolio-project-engineering [overview]="overview()" [language]="lang">
+  <section before-contributions class="detail-section" aria-labelledby="early-branch">
+    <h2 id="early-branch">{{ copy.branches[lang] }}</h2>
+    <p>{{ copy.purpose[lang] }}</p>
+    <dl class="branch-stages">
+      <div>
+        <dt>{{ copy.original[lang] }}</dt>
+        <dd>MEM <span class="branch-arrow" aria-hidden="true">→</span></dd>
+      </div>
+      <div class="early">
+        <dt>{{ copy.early[lang] }}</dt>
+        <dd>ID</dd>
+      </div>
+    </dl>
+    <ol class="branch-actions">
+      <li>{{ compareRegisters[lang] }}</li>
+      <li>
+        <strong>{{ copy.taken[lang] }}</strong>
+        <ul>
+          @for (step of takenActions; track step.en) { <li>{{ step[lang] }}</li> }
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section class="detail-section" aria-labelledby="mips-verification">
+    <h2 id="mips-verification">{{ copy.verification[lang] }}</h2>
+    <p>{{ copy.tests[lang] }}</p>
+  </section>
+</portfolio-project-engineering>

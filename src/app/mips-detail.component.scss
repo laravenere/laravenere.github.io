@@ -1,0 +1,17 @@
+:host { display: block; }
+
+.branch-stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  max-width: 36rem;
+  gap: 1.5rem;
+  margin-top: .75rem;
+}
+.branch-stages div { position: relative; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--surface); }
+.branch-stages .early { background: var(--tint); }
+.branch-stages dt { color: var(--muted); font-size: .8rem; }
+.branch-stages dd, .branch-arrow { color: var(--accent); font-weight: 650; }
+.branch-arrow { position: absolute; top: 50%; left: calc(100% + .75rem); transform: translate(-50%, -50%); }
+.branch-actions, section > p { max-width: 70ch; margin-top: .6rem; color: var(--muted); }
+.branch-actions, .branch-actions ul { padding-inline-start: 1.2rem; }

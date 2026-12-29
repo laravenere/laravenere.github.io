@@ -1,0 +1,20 @@
+:host { display: block; }
+section > p, .strategies { max-width: 72ch; margin-top: .55rem; color: var(--muted); }
+.strategies dt { margin-top: .45rem; color: var(--ink); font-weight: 620; }
+.results-layout { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(9rem, 1fr); gap: 1rem clamp(1rem, 4vw, 2.5rem); align-items: center; margin-top: .75rem; }
+figure { margin: 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--surface); }
+figcaption { margin-bottom: .45rem; color: var(--muted); font-size: .85rem; }
+.chart dt + dd { margin-bottom: .45rem; }
+.chart dd { font-variant-numeric: tabular-nums; font-weight: 650; }
+.bar { height: .4rem; background: var(--accent); border-radius: .14rem; }
+.reduction { display: grid; gap: .2rem; color: var(--muted); font-size: .9rem; }
+.reduction strong { color: var(--accent); font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 34rem) {
+  .results-layout { grid-template-columns: 1fr; }
+}
+
+table { width: 100%; max-width: 42rem; margin-top: .65rem; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: .45rem; border-bottom: 1px solid var(--line); text-align: left; }
+thead { background: var(--tint); }
+tbody td { font-variant-numeric: tabular-nums; }

@@ -1,0 +1,77 @@
+@let lang = language();
+@let format = formats();
+
+<portfolio-project-engineering [overview]="overview()" [language]="lang">
+  <section class="detail-section" aria-labelledby="huffman-encoding">
+    <h2 id="huffman-encoding">{{ copy.encoding[lang] }}</h2>
+    <p>{{ copy.implementation[lang] }}</p>
+    <h3>{{ copy.examples[lang] }}</h3>
+    <div class="code-examples">
+      @for (signal of signals; track signal.label.en) {
+        <div class="code-group">
+          <h4>{{ signal.label[lang] }}</h4>
+          <dl>
+            @for (example of signal.examples; track example.symbol) {
+              <dt>{{ example.symbol }}</dt>
+              <dd><span aria-hidden="true">→</span> <code>{{ example.code }}</code></dd>
+            }
+          </dl>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="detail-section" aria-labelledby="huffman-compression">
+    <h2 id="huffman-compression">{{ copy.results[lang] }}</h2>
+    <div class="compression">
+      @for (signal of signals; track signal.label.en) {
+        <figure>
+          <figcaption>{{ signal.label[lang] }}</figcaption>
+          <dl>
+            <dt>{{ copy.original[lang] }}</dt>
+            <dd>
+              {{ format.bits.format(signal.original) }} bits
+              <span class="bar" [style.width.%]="100 * signal.original / maxBits" aria-hidden="true"></span>
+            </dd>
+            <dt>{{ copy.encoded[lang] }}</dt>
+            <dd>
+              {{ format.bits.format(signal.encoded) }} bits
+              <span class="bar encoded" [style.width.%]="100 * signal.encoded / maxBits" aria-hidden="true"></span>
+            </dd>
+          </dl>
+        </figure>
+      }
+    </div>
+    <p>{{ copy.overhead[lang] }}</p>
+  </section>
+
+  <section class="detail-section" aria-labelledby="huffman-efficiency">
+    <h2 id="huffman-efficiency">{{ copy.efficiency[lang] }}</h2>
+    <table aria-labelledby="huffman-efficiency">
+      <thead>
+        <tr>
+          <th scope="col">{{ copy.signal[lang] }}</th>
+          <th scope="col">{{ copy.entropy[lang] }} <small>{{ copy.units[lang] }}</small></th>
+          <th scope="col">{{ copy.average[lang] }} <small>{{ copy.units[lang] }}</small></th>
+          <th scope="col">{{ copy.percentage[lang] }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (signal of signals; track signal.label.en) {
+          <tr>
+            <th scope="row">{{ signal.label[lang] }}</th>
+            <td>{{ format.perSymbol.format(signal.entropy) }}</td>
+            <td>{{ format.perSymbol.format(signal.average) }}</td>
+            <td>{{ format.efficiency.format(signal.entropy / signal.average) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p>{{ copy.relation[lang] }}</p>
+  </section>
+
+  <section class="detail-section" aria-labelledby="huffman-statistics">
+    <h2 id="huffman-statistics">{{ copy.statistics[lang] }}</h2>
+    <p>{{ copy.sampling[lang] }}</p>
+  </section>
+</portfolio-project-engineering>

@@ -17,6 +17,7 @@ export class ProjectsView {
   protected readonly lang = inject(LanguageService).language;
   protected readonly copy = copy;
   protected readonly filters = projectFilters;
+  protected readonly viewProject = l('View project', 'Ver proyecto');
   protected readonly filterLabel = l('Filter by category', 'Filtrar por categoría');
   protected readonly filter = computed(() =>
     this.filters.find(option => option.id === this.query()?.get('category'))?.id ?? 'all',

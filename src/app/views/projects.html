@@ -14,15 +14,21 @@
   </div>
 
   @if (featured(); as project) {
-    <article class="featured-project">
-      <div class="featured-project-body">
-        <p class="eyebrow">{{ project.category[locale] }}</p>
-        <h2><a class="project-title-link" [routerLink]="['/projects', project.id]" queryParamsHandling="preserve">{{ (project.shortTitle ?? project.title)[locale] }}</a></h2>
-        <p>{{ project.summary[locale] }}</p>
-      </div>
-      @if (project.image; as image) {
-        <img [src]="image.src" [alt]="image.alt[locale]" [width]="image.width" [height]="image.height">
-      }
+    <article>
+      <a class="featured-project" [routerLink]="['/projects', project.id]" queryParamsHandling="preserve"
+        aria-labelledby="featured-project-action featured-project-title">
+        <div class="featured-project-body">
+          <p class="eyebrow">{{ project.category[locale] }}</p>
+          <h2 id="featured-project-title">{{ (project.shortTitle ?? project.title)[locale] }}</h2>
+          <p>{{ project.summary[locale] }}</p>
+        </div>
+        <span class="featured-project-action" id="featured-project-action">
+          {{ viewProject[locale] }} <span aria-hidden="true">→</span>
+        </span>
+        @if (project.image; as image) {
+          <img [src]="image.src" [alt]="image.alt[locale]" [width]="image.width" [height]="image.height">
+        }
+      </a>
     </article>
   }
 
