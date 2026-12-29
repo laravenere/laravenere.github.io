@@ -1,0 +1,67 @@
+@let lang = language();
+
+<section class="detail-section" aria-labelledby="tracker-motivation">
+  <h2 id="tracker-motivation">{{ copy.motivation[lang] }}</h2>
+  <p>{{ copy.motivationText[lang] }}</p>
+</section>
+
+<section class="detail-section" aria-labelledby="tracker-features">
+  <h2 id="tracker-features">{{ copy.features[lang] }}</h2>
+  <dl class="features">
+    @for (feature of features; track feature.title.en) {
+      <div>
+        <dt>{{ feature.title[lang] }}</dt>
+        <dd>{{ feature.description[lang] }}</dd>
+      </div>
+    }
+  </dl>
+</section>
+
+<section class="detail-section" aria-labelledby="tracker-roles">
+  <h2 id="tracker-roles">{{ copy.roles[lang] }}</h2>
+  <ul class="roles" role="list">
+    @for (role of roles; track role.title.en) {
+      <li>
+        <h3>{{ role.title[lang] }}</h3>
+        <p class="role-scope">{{ role.scope[lang] }}</p>
+        <p>{{ role.description[lang] }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="detail-section" aria-labelledby="tracker-privacy">
+  <h2 id="tracker-privacy">{{ copy.privacy[lang] }}</h2>
+  <p>{{ copy.privacyText[lang] }}</p>
+</section>
+
+@if (screenshots().length) {
+  <section class="detail-section" aria-labelledby="tracker-preview">
+    <h2 id="tracker-preview">{{ copy.preview[lang] }}</h2>
+    <p>{{ copy.demoData[lang] }}</p>
+    <div class="gallery">
+      @for (screenshot of screenshots(); track screenshot.src) {
+        <figure>
+          <a [href]="screenshot.src" target="_blank" rel="noopener">
+            <img [src]="screenshot.src" [alt]="screenshot.alt[lang]"
+              [width]="screenshot.width" [height]="screenshot.height" loading="lazy">
+          </a>
+          @if (screenshot.caption; as caption) {
+            <figcaption>{{ caption[lang] }}</figcaption>
+          }
+        </figure>
+      }
+    </div>
+  </section>
+}
+
+@if (stack().length) {
+  <section class="detail-section" aria-labelledby="tracker-stack">
+    <h2 id="tracker-stack">{{ copy.technology[lang] }}</h2>
+    <ul class="topics" role="list">
+      @for (technology of stack(); track technology) {
+        <li>{{ typeof technology === 'string' ? technology : technology[lang] }}</li>
+      }
+    </ul>
+  </section>
+}
