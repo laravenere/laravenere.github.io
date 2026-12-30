@@ -14,24 +14,28 @@
 <section class="shell section skills-section" aria-labelledby="skills-title">
   <div class="section-heading">
     <h2 id="skills-title">{{ copy.skills[locale] }}</h2>
+    <p>{{ copy.professionalSkills[locale] }}</p>
   </div>
+  <ng-template #skillList let-items>
+    <ul class="topics skill-topics" role="list">
+      @for (item of items; track item.name) {
+        <li>
+          {{ typeof item.name === 'string' ? item.name : item.name[locale] }}
+          @if (item.months !== undefined) {
+            <span class="skill-duration">· {{ duration(item.months, item.atLeast, locale) }}</span>
+          }
+        </li>
+      }
+    </ul>
+  </ng-template>
   <div class="skills-grid">
     @for (group of skills; track group.title.en) {
-      <div [class.core-skills]="$first">
+      <div>
         <h3>{{ group.title[locale] }}</h3>
-        <dl class="skill-list">
-          @for (item of group.items; track item.name) {
-            <div>
-              <dt>{{ typeof item.name === 'string' ? item.name : item.name[locale] }}</dt>
-              <dd>{{ skillDuration(item, locale) }}</dd>
-            </div>
-          }
-        </dl>
+        <ng-container [ngTemplateOutlet]="skillList" [ngTemplateOutletContext]="{ $implicit: group.items }" />
         @if (group.academic; as academic) {
           <h4 class="academic-skills-title">{{ copy.academicSkills[locale] }}</h4>
-          <ul class="topics" role="list">
-            @for (topic of academic; track topic.en) { <li>{{ topic[locale] }}</li> }
-          </ul>
+          <ng-container [ngTemplateOutlet]="skillList" [ngTemplateOutletContext]="{ $implicit: academic }" />
         }
       </div>
     }

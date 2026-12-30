@@ -24,6 +24,10 @@ export class SentimentDetailComponent {
     reference: l('Reference study', 'Estudio de referencia'),
     distilbert: l('Pretrained transformer and transfer learning.', 'Transformer preentrenado y aprendizaje por transferencia.'),
     compare: l('Comparative Analysis', 'Análisis comparativo'),
+    comparisonScope: l(
+      'The Keras model was implemented and evaluated for this project. DistilBERT was analyzed through an external study with a separate evaluation protocol, so the comparison is qualitative.',
+      'El modelo de Keras se implementó y evaluó en este proyecto. DistilBERT se analizó mediante un estudio externo con otro protocolo de evaluación, por lo que la comparación es cualitativa.',
+    ),
     pipeline: l('NLP Pipeline', 'Flujo de procesamiento de lenguaje natural'),
     learning: l('Key Learnings', 'Aprendizajes clave'),
   };

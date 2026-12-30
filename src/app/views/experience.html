@@ -14,14 +14,21 @@
       <div>
         <h3>{{ role.role[locale] }}</h3>
         <p>{{ role.summary[locale] }}</p>
-        <details>
-          <summary>{{ copy.contributions[locale] }}</summary>
-          <ul class="bullets">
-            @for (contribution of role.contributions; track $index) {
-              <li>{{ contribution[locale] }}</li>
-            }
-          </ul>
-        </details>
+        <ul class="bullets">
+          @for (contribution of role.contributions.slice(0, 3); track $index) {
+            <li>{{ contribution[locale] }}</li>
+          }
+        </ul>
+        @if (role.contributions.length > 3) {
+          <details>
+            <summary>{{ copy.contributions[locale] }}</summary>
+            <ul class="bullets">
+              @for (contribution of role.contributions.slice(3); track $index) {
+                <li>{{ contribution[locale] }}</li>
+              }
+            </ul>
+          </details>
+        }
         <ul class="topics" role="list">
           @for (technology of role.technologies; track technology) { <li>{{ typeof technology === 'string' ? technology : technology[locale] }}</li> }
         </ul>

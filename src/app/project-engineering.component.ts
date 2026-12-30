@@ -12,6 +12,6 @@ export class ProjectEngineeringComponent {
 
   protected readonly approach = localize('Engineering Approach', 'Enfoque de ingeniería');
   protected readonly contributions = localize('Key Contributions', 'Contribuciones principales');
-  protected readonly functionalAreas = localize('Functional Areas', 'Áreas funcionales');
+  protected readonly selectedContributions = localize('Selected Engineering Contributions', 'Contribuciones de ingeniería destacadas');
   protected readonly stack = localize('Technology Stack', 'Tecnologías utilizadas');
 }

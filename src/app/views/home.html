@@ -3,12 +3,14 @@
   <div class="hero-layout">
     <div>
       <p class="hero-role">
-        <span>{{ copy.shortRole[locale] }}</span>
-        <span>{{ copy.backendRole[locale] }}</span>
+        <span>{{ copy.shortRole[locale] }}</span>&ngsp;<span aria-hidden="true">·</span>&ngsp;<span>{{ copy.backendRole[locale] }}</span>
       </p>
       <h1 id="hero-title">Lara Venere</h1>
       <p class="hero-intro">{{ copy.intro[locale] }}</p>
-      <p class="hero-meta">{{ copy.years[locale] }} <span aria-hidden="true">·</span> Argentina</p>
+      <ul class="topics home-technologies" role="list">
+        @for (technology of technologies; track technology) { <li>{{ technology }}</li> }
+      </ul>
+      <p class="hero-meta">Argentina</p>
       <p class="remote-availability">{{ copy.remoteAvailability[locale] }}</p>
       <div class="hero-actions">
         <a class="action-link primary" routerLink="/projects">{{ copy.viewProjects[locale] }}</a>

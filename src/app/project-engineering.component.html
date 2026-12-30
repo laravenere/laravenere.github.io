@@ -27,6 +27,20 @@
   </section>
 }
 
+@if (details.selectedContributions; as areas) {
+  <section class="detail-section" aria-labelledby="engineering-selected">
+    <h2 id="engineering-selected">{{ selectedContributions[lang] }}</h2>
+    <dl class="selected-contributions">
+      @for (area of areas; track area.title.en) {
+        <div>
+          <dt>{{ area.title[lang] }}</dt>
+          <dd>{{ area.summary[lang] }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+}
+
 <ng-content select="[before-contributions]" />
 
 @if (details.contributions; as items) {
@@ -35,17 +49,6 @@
     <ul class="contributions" role="list">
       @for (contribution of items; track contribution.label.en) {
         <li><span aria-hidden="true">{{ contribution.icon }}</span>{{ contribution.label[lang] }}</li>
-      }
-    </ul>
-  </section>
-}
-
-@if (details.functionalAreas; as areas) {
-  <section class="detail-section" aria-labelledby="engineering-areas">
-    <h2 id="engineering-areas">{{ functionalAreas[lang] }}</h2>
-    <ul class="topics" role="list">
-      @for (area of areas; track area.en) {
-        <li>{{ area[lang] }}</li>
       }
     </ul>
   </section>

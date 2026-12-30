@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Language, localize as l, Project } from './models';
 import { copy } from './profile';
 import { ProjectEngineeringComponent } from './project-engineering.component';
@@ -16,7 +17,7 @@ import { ResourceLinksComponent } from './resource-links.component';
 
 @Component({
   selector: 'portfolio-project',
-  imports: [ResourceLinksComponent, ProjectEngineeringComponent, ThesisDetailComponent, SentimentDetailComponent, EcommerceDetailComponent, CompilerDetailComponent, SpellCheckerDetailComponent, AllocationDetailComponent, MipsDetailComponent, ChatbotDetailComponent, HuffmanDetailComponent, TreatmentTrackerDetailComponent],
+  imports: [RouterLink, ResourceLinksComponent, ProjectEngineeringComponent, ThesisDetailComponent, SentimentDetailComponent, EcommerceDetailComponent, CompilerDetailComponent, SpellCheckerDetailComponent, AllocationDetailComponent, MipsDetailComponent, ChatbotDetailComponent, HuffmanDetailComponent, TreatmentTrackerDetailComponent],
   styles: `
     .thesis-heading h1 { font-size: clamp(1.65rem, 4vw, 2.6rem); }
     .thesis-institution { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
@@ -69,6 +70,13 @@ import { ResourceLinksComponent } from './resource-links.component';
       } @else {
         @if (item.engineering; as engineering) {
           <portfolio-project-engineering [overview]="engineering" [language]="lang" />
+        }
+
+        @if (item.related; as related) {
+          <section class="detail-section" aria-labelledby="related-project">
+            <h2 id="related-project"><a class="project-title-link" [routerLink]="['/projects', related.id]">{{ related.title[lang] }}</a></h2>
+            <p class="project-summary">{{ related.description[lang] }}</p>
+          </section>
         }
 
         @if (item.image; as image) {
