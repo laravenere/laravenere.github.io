@@ -42,13 +42,16 @@ export interface Experience {
 
 export interface EngineeringOverview {
   approachTitle?: Localized;
+  selectedContributions?: readonly {
+    title: Localized;
+    summary: Localized;
+  }[];
   stepLayout?: 'linear';
   returnLabel?: Localized;
   stackTitle?: Localized;
   steps?: readonly { label: Localized; description: Localized }[];
   contributionsTitle?: Localized;
   contributions?: readonly { label: Localized; icon: string }[];
-  functionalAreas?: readonly Localized[];
   stack: readonly (string | Localized)[];
 }
 
@@ -108,6 +111,7 @@ export interface Project {
   mipsDetail?: EngineeringOverview;
   chatbotDetail?: EngineeringOverview;
   huffmanDetail?: EngineeringOverview;
+  related?: { id: string; title: Localized; description: Localized };
   originalTitle?: string;
   topics?: readonly (Localized | string)[];
   status?: Localized;
@@ -122,16 +126,4 @@ export interface Credential {
   detail: Localized;
   originalTitle?: string;
   resources?: readonly Resource[];
-}
-
-export interface Skill {
-  name: Localized | string;
-  months: number;
-  atLeast?: boolean;
-}
-
-export interface SkillGroup {
-  title: Localized;
-  academic?: readonly Localized[];
-  items: readonly Skill[];
 }

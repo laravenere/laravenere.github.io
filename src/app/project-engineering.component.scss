@@ -122,3 +122,7 @@
     transform: translate(-50%, -50%) rotate(90deg);
   }
 }
+
+.selected-contributions { display: grid; gap: .8rem; margin-top: .7rem; max-width: 72ch; }
+.selected-contributions dt { font-weight: 650; }
+.selected-contributions dd { margin-top: .2rem; color: var(--muted); }

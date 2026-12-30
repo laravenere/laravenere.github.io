@@ -14,6 +14,7 @@ import { ResourceLinksComponent } from '../resource-links.component';
 export class HomeView {
   protected readonly lang = inject(LanguageService).language;
   protected readonly copy = copy;
+  protected readonly technologies = ['Java', 'Spring Boot', 'SQL', '.NET', 'Azure'];
   protected readonly profile = profile;
 }
 

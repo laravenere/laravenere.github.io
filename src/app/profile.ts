@@ -34,9 +34,11 @@ export const copy = {
   backendRole: l('Backend Developer', 'Desarrolladora backend'),
   shortRole: l('Systems Engineer', 'Ingeniera en Sistemas'),
   remoteAvailability: l('Open to international remote work', 'Disponible para trabajo remoto internacional'),
-  role: l('Systems Engineer & Software Developer', 'Ingeniera en Sistemas y desarrolladora de software'),
-  intro: l('I build software that turns complex business requirements into reliable, practical applications. My work spans backend development, healthcare systems, insurance technology and AI-assisted engineering.', 'Desarrollo software que convierte requisitos de negocio complejos en aplicaciones confiables y prácticas. Mi experiencia abarca desarrollo backend, sistemas de salud, tecnología para seguros e ingeniería asistida por IA.'),
-  years: l('3+ years of professional experience', 'Más de 3 años de experiencia profesional'),
+  role: l('Systems Engineer & Backend Developer', 'Ingeniera en Sistemas y desarrolladora backend'),
+  intro: l(
+    'Software engineer with 3+ years of experience building backend services, data-driven applications and tools that automate business processes. I’m interested in applying AI to practical software problems.',
+    'Ingeniera de software con más de 3 años de experiencia desarrollando servicios backend, aplicaciones basadas en datos y herramientas para automatizar procesos de negocio. Me interesa aplicar la IA a problemas concretos de software.',
+  ),
   experienceLink: l('View experience', 'Ver experiencia'),
   viewProjects: l('Explore projects', 'Explorar proyectos'),
   download: l('Download CV', 'Descargar CV'),
@@ -45,12 +47,13 @@ export const copy = {
   openPdf: l('Open PDF in a new tab', 'Abrir PDF en una pestaña nueva'),
   experience: l('Professional experience', 'Experiencia profesional'),
   experienceIntro: l('Software engineering experience across backend development, enterprise applications, business automation and data-driven solutions.', 'Experiencia en ingeniería de software con foco en desarrollo backend, aplicaciones empresariales, automatización de procesos de negocio y soluciones basadas en datos.'),
-  contributions: l('Responsibilities and contributions', 'Responsabilidades y contribuciones'),
+  contributions: l('More contributions', 'Más contribuciones'),
   projects: l('Featured projects', 'Proyectos destacados'),
   selected: l('Selected Academic Work', 'Otros trabajos académicos'),
   problem: l('Problem', 'Problema'),
   approach: l('Approach', 'Enfoque'),
   skills: l('Technical skills', 'Habilidades técnicas'),
+  professionalSkills: l('Professional experience, with academic tools listed separately.', 'Experiencia profesional, con las herramientas académicas indicadas por separado.'),
   academicSkills: l('Academic experience', 'Experiencia académica'),
   education: l('Education', 'Formación académica'),
   faculty: l('Faculty of Exact Sciences · Tandil, Argentina', 'Facultad de Ciencias Exactas · Tandil, Argentina'),
@@ -66,9 +69,8 @@ export const copy = {
 };
 
 export const about = [
-  l('I’m a Systems Engineer from UNICEN in Argentina, with over three years of software development experience. I started in healthcare technology, building and maintaining the Java and Spring Boot backend of a hospital management system.', 'Soy ingeniera en Sistemas de la UNICEN, Argentina, con más de tres años de experiencia en desarrollo de software. Empecé en tecnología para salud, desarrollando y manteniendo el backend de un sistema de gestión hospitalaria con Java y Spring Boot.'),
-  l('I now develop software for the health insurance industry. My work combines requirements analysis, application development, complex calculations, data integration and AI-assisted engineering.', 'Actualmente desarrollo software para el sector de seguros de salud. Mi trabajo combina análisis de requisitos, desarrollo de aplicaciones, cálculos complejos, integración de datos e ingeniería asistida por IA.'),
-  l('I enjoy working with data and figuring out how a process works before designing software to improve it. My academic work and personal projects also let me explore computer science and AI through practical problems.', 'Disfruto trabajar con datos y entender cómo funciona un proceso antes de diseñar software para mejorarlo. Mis trabajos académicos y proyectos personales también me permiten explorar las ciencias de la computación y la IA a partir de problemas concretos.'),
+  l('I studied Systems Engineering at UNICEN in Argentina. I enjoy understanding how people work, tracing how data moves through a system, and turning what I learn into software that solves a specific problem.', 'Estudié Ingeniería en Sistemas en la UNICEN, Argentina. Disfruto entender cómo trabajan las personas, seguir el recorrido de los datos en un sistema y convertir lo que aprendo en software que resuelve un problema concreto.'),
+  l('My academic projects gave me room to explore machine learning and natural language processing through practical examples.', 'Mis proyectos académicos me permitieron explorar el aprendizaje automático y el procesamiento del lenguaje natural con ejemplos prácticos.'),
 ];
 
 export const degrees: readonly Credential[] = [
@@ -84,7 +86,7 @@ export const training: readonly Credential[] = [
 
 export const languages: readonly Credential[] = [
   { title: l('Spanish', 'Español'), detail: l('Native', 'Nativo') },
-  { title: l('English', 'Inglés'), detail: l('Advanced · Fluent professional communication, eight years of formal study and experience with international teams.', 'Avanzado · Comunicación profesional fluida, ocho años de estudio formal y experiencia con equipos internacionales.') },
-  { title: l('French', 'Francés'), detail: l('Basic · Completed first-year studies with a certificate.', 'Básico · Primer año de estudios completo con certificado.') },
+  { title: l('English', 'Inglés'), detail: l('Advanced · Full Professional Proficiency', 'Avanzado · Competencia profesional plena') },
+  { title: l('French', 'Francés'), detail: l('Basic', 'Básico') },
 ];
 
