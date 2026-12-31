@@ -105,6 +105,22 @@ summary:hover { color: var(--accent); }
 .role-projects { display: flex; flex-wrap: wrap; gap: .35rem 1rem; list-style: none; margin-top: .85rem; padding: 0; }
 
 .project-index-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .65rem 2rem; margin-bottom: 1.4rem; }
+.project-skills-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.75rem;
+  margin-bottom: 1.15rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--accent);
+  font-size: .91rem;
+  font-weight: 560;
+  text-decoration: none;
+}
+.project-skills-shortcut:hover { background: var(--tint); }
 .project-filters { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .project-filters a { display: inline-block; padding-block: .45rem; color: var(--muted); font-size: .87rem; text-decoration: none; border-bottom: 2px solid transparent; }
 .project-filters a:hover { color: var(--ink); }

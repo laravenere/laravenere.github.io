@@ -32,6 +32,10 @@
     </article>
   }
 
+  <a class="project-skills-shortcut" routerLink="/about" fragment="skills-title">
+    {{ copy.skills[locale] }} <span aria-hidden="true">→</span>
+  </a>
+
   <div class="project-index">
     @for (entry of projects(); track entry.project.id) {
       @let project = entry.project;
