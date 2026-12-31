@@ -1,3 +1,4 @@
+import { mipsProject } from './mips-project';
 import { Project, localize as l } from './models';
 
 export const thesis: Project = {
@@ -63,15 +64,6 @@ export const thesis: Project = {
 
 export const personalProjects: readonly Project[] = [
   {
-    id: 'leukemia-treatment-tracker',
-    title: l('Leukemia Treatment Tracker', 'Seguimiento del tratamiento de la leucemia'),
-    category: l('Personal project', 'Proyecto personal'),
-    summary: l(
-      'A workspace for following acute lymphoblastic leukemia treatment, with a calendar, medication tracking, daily records, lab results and a progress view. Each role sees the information shared with it.',
-      'Espacio para el seguimiento del tratamiento de la leucemia linfoblástica aguda, con calendario, registro de medicación, registro diario, resultados de laboratorio y una vista del progreso. Cada perfil ve la información que se comparte con él.',
-    ),
-  },
-  {
     id: 'ecommerce-management-system',
     title: l('Full-Stack E-commerce System & Containerization', 'Sistema full stack de comercio electrónico y contenerización'),
     originalTitle: 'Desarrollo y Análisis de un Sistema de Gestión de Compras Online: Una Integración de Web y Sistemas Operativos',
@@ -122,9 +114,18 @@ export const personalProjects: readonly Project[] = [
       },
     },
   },
+  {
+    id: 'leukemia-treatment-tracker',
+    title: l('Leukemia Treatment Tracker', 'Seguimiento del tratamiento de la leucemia'),
+    category: l('Personal project', 'Proyecto personal'),
+    summary: l(
+      'A workspace for following acute lymphoblastic leukemia treatment, with a calendar, medication tracking, daily records, lab results and a progress view. Each role sees the information shared with it.',
+      'Espacio para el seguimiento del tratamiento de la leucemia linfoblástica aguda, con calendario, registro de medicación, registro diario, resultados de laboratorio y una vista del progreso. Cada perfil ve la información que se comparte con él.',
+    ),
+  },
 ];
 
-export const academicProjects: readonly Project[] = [
+export const selectedWork: readonly Project[] = [
   {
     id: 'personal-chatbot',
     category: l('Selected academic work', 'Trabajo académico seleccionado'),
@@ -208,9 +209,6 @@ export const academicProjects: readonly Project[] = [
       },
     },
   },
-];
-
-export const selectedWork: readonly Project[] = [
   {
     id: 'spell-checker',
     title: l('Spell Checker: Text Processing & Correction Algorithms', 'Corrector ortográfico: procesamiento de texto y algoritmos de corrección'),
@@ -277,4 +275,5 @@ export const selectedWork: readonly Project[] = [
       stack: ['Java', l('Huffman Coding', 'Codificación de Huffman'), l('Binary Trees', 'Árboles binarios'), l('Priority Queues', 'Colas de prioridad'), l('Shannon Entropy', 'Entropía de Shannon'), l('Statistical Sampling', 'Muestreo estadístico')],
     },
   },
+  mipsProject,
 ];

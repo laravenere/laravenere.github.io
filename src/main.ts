@@ -9,7 +9,7 @@ bootstrapApplication(PortfolioComponent, {
       routes,
       withHashLocation(),
       withComponentInputBinding(),
-      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
   ],
 }).catch((error: unknown) => console.error(error));
